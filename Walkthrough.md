@@ -2,7 +2,7 @@
 
 Everything on this page was recorded on a clean install of 1.2.0 (macOS, Python 3.9 and 3.11), with no API key: the
 commands are real, the output is real (paths shortened to `~/demo`), and the screenshots are the viewer as it ran.
-The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.0/docs/walkthrough/terminal).
+The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.1/docs/walkthrough/terminal).
 
 ![Clicking through the viewer: the run graph, a node, WHY DID IT HAPPEN? and FIND THE CAUSE](images/walkthrough/walkthrough.gif)
 

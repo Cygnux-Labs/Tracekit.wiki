@@ -428,7 +428,7 @@ each on its own and before it records the prompt; a scope (`only_change`) it lea
 (TK-X204), since holding every other write would ask the person about each test, lockfile or build write. The
 session's state keeps them: after the signer closes an idle run, the session's next run gets every constraint its
 earlier prompts stated (kept before they are sent, so a signer it can't reach at that prompt loses none). A small
-fixed grammar reads them ([tracekit/constraints.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/tracekit/constraints.py)) and leaves what is ambiguous unread,
+fixed grammar reads them ([tracekit/constraints.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/constraints.py)) and leaves what is ambiguous unread,
 so it holds no wanted call: a condition on the work ("don't edit X until the tests pass", "while the server runs"; a
 condition on the person's own go-ahead keeps the constraint, as holding the call for them is what they ask: "don't push
 before I review", "never touch X without asking me first", "unless I confirm"), a question ("should I change X?"), quoted text, quoted lines and code, a description rather than an

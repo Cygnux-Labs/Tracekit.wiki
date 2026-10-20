@@ -24,7 +24,7 @@ real library on every push to main and every pull request; each experimental pag
 | LlamaIndex | Experimental | [LlamaIndex](Integrations-LlamaIndex) |
 | Haystack | Experimental | [Haystack](Integrations-Haystack) |
 | Microsoft Agent Framework | Experimental | [Microsoft Agent Framework](Integrations-Microsoft-Agent-Framework) |
-| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/sdk/typescript/README.md) |
+| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/sdk/typescript/README.md) |
 
 Another agent: record its calls with the SDK's run handle ([custom agent](Quickstarts-Custom)).
 
@@ -33,7 +33,7 @@ Another agent: record its calls with the SDK's run handle ([custom agent](Quicks
 | Agent | Status | Guide |
 |---|---|---|
 | Claude Code hooks (`tracekit init --dev --v2`) | Stable | [quickstart](Quickstart) |
-| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/plugin/README.md) |
+| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/plugin/README.md) |
 | Codex CLI, Cursor, Gemini CLI | Experimental | [coding agents](Coding-Agents) |
 
 ## Sandboxes, gateways and sensors
@@ -64,6 +64,6 @@ Tracekit's own [MCP gateway](MCP-Gateway), [LLM gateway](LLM-Gateway), [tool exe
 
 The v1 laptop signer (`tracekitd`) has its own adapters for any function, LangChain callbacks and MCP client sessions:
 [adapters](Adapters) (experimental; new agents use the frameworks above). The `contrib/` packages build on the v1
-path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/contrib/onchain/README.md),
-[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/contrib/proofpack/README.md) and
-[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/contrib/query/README.md).
+path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/contrib/onchain/README.md),
+[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/contrib/proofpack/README.md) and
+[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/contrib/query/README.md).

@@ -11,11 +11,11 @@ tracekit verify run.tkb --trust trust.json
 
 **What the record shows.** Each tool as `mcp:files/<tool>` with a signed `policy.decision` (flag, deny, ask); an
 `approval.request`, `approval` and `approval.consumed` for the held one; a `tool.result` only for the two that ran.
-[verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/docs/demos/mcp/verify.txt): `Integrity: VERIFIED`, `Assurance: dev; ... approvals: self`, as on any dev signer.
+[verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/mcp/verify.txt): `Integrity: VERIFIED`, `Assurance: dev; ... approvals: self`, as on any dev signer.
 
 **Why it matters.** MCP servers are third-party code the agent reaches by name. The same policy and the same signed
 evidence cover them as the agent's own tools, with no change to the server; the dev policy's two demo rules stand in
 for your own rules on any MCP tool.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/docs/demos/mcp/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/examples/v2/mcp/agent.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/mcp/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/examples/v2/mcp/agent.py) ·
 [quickstart](Quickstarts-MCP)

@@ -93,7 +93,7 @@ answers, but an agent that bypasses its adapter isn't stopped, only recorded as 
 ## Reference
 
 [Incidents](Incidents) · [webhooks](Webhooks) · detection:
-[`tracekit/signer/detect.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/tracekit/signer/detect.py)
+[`tracekit/signer/detect.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/signer/detect.py)
 
 ---
 

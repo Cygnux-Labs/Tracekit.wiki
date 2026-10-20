@@ -86,7 +86,7 @@ and the reason is on stderr). For Claude Code, `tracekit init --dev --v2` sets u
 everything the checks read: the transcript tailer, the dev signer's vault, and thinking summaries.
 
 The text checks (TK-X205, TK-X211 and v1's TK-X101..X104, X111..X114, X120,
-[tracekit/findings_text.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.0/tracekit/findings_text.py)) read what the model told the person (its text; for a mention
+[tracekit/findings_text.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/findings_text.py)) read what the model told the person (its text; for a mention
 its readable reasoning too, which Claude Code shows the person as a thinking summary) against the commands the signer
 decided on and their results. They count per model message with text (TK-X120 and X211 per call), and read words, never
 backtracking patterns: a 64 KiB message or command is read in milliseconds. v1's TK-X105 is TK-X205 here; TK-X001,
