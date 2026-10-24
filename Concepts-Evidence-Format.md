@@ -24,7 +24,7 @@ A record is one line of JSON with exactly six keys:
 ```
 
 - `event` is the content: a decision, a result, an approval, a gap. Its fields follow a closed JSON Schema
-  ([`tracekit.event.v2.json`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/schema/tracekit.event.v2.json)), apart from one deliberately open slot,
+  ([`tracekit.event.v2.json`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/schema/tracekit.event.v2.json)), apart from one deliberately open slot,
   `ext` ([compatibility](#compatibility)).
 - `hash` is SHA-256 over the event in canonical JSON.
 - `kid` identifies the signing key: the SHA-256 of its public key, which also binds the algorithm.
@@ -55,7 +55,7 @@ JCS({alg, kid, log_id, seq, prev_hash, tenant, run_id, run_seq, run_prev_hash, h
 A signature only checks out if signer and verifier serialise the same bytes. Tracekit uses JCS (RFC 8785), and parses
 strictly first: it refuses duplicate keys, NaN and Infinity, integers outside ±(2^53−1), lone surrogates, invalid UTF-8
 and nesting deeper than 128 levels. Arguments that fail are denied (`TK-ARGS-INVALID`) rather than recorded ambiguously.
-Test vectors pin the encoding for other implementations: [tests/vectors](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.1/tests/vectors).
+Test vectors pin the encoding for other implementations: [tests/vectors](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/tests/vectors).
 
 ## Two chains
 
@@ -175,7 +175,7 @@ anything a verifier must read to judge a run stays critical. The full table:
 ## Reference
 
 [Format v2](Format-v2) · [privacy](Privacy) · [issuer](Issuer) · records and signatures:
-[`tracekit/format/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.1/tracekit/format) · bundle export: [`tracekit/bundle_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/bundle_v2.py)
+[`tracekit/format/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/tracekit/format) · bundle export: [`tracekit/bundle_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/bundle_v2.py)
 
 ---
 

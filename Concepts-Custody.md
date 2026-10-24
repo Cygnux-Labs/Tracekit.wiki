@@ -100,8 +100,8 @@ recorded outside the agent: agentgateway, LiteLLM, NVIDIA OpenShell and sandbox-
 ## Reference
 
 [Executor](Executor) · [MCP gateway](MCP-Gateway) · [gateway](LLM-Gateway) · [egress](Egress) ·
-code: [`tracekit/executor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/executor.py), [`tracekit/mcp_gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/mcp_gateway.py),
-[`tracekit/gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/gateway.py), [`tracekit/egress.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/tracekit/egress.py)
+code: [`tracekit/executor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/executor.py), [`tracekit/mcp_gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/mcp_gateway.py),
+[`tracekit/gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/gateway.py), [`tracekit/egress.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/egress.py)
 
 ---
 

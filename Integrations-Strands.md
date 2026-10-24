@@ -36,7 +36,7 @@ in the same process (its MCP wiring would decide each call of a Strands MCP tool
 Every agent needs the hook, a sub-agent used as a tool (`agent.as_tool()`) and each agent of a `Swarm` or `Graph`
 included: an agent without `hooks=[Tracekit(run)]` runs its tools ungated. One `Tracekit` can serve all of them. Given
 to a `Swarm` or `Graph` itself, it raises `TypeError` (they fire no tool-call events). A runnable offline example (a
-scripted model, no API key): [`examples/v2/strands`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/examples/v2/strands/README.md).
+scripted model, no API key): [`examples/v2/strands`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/v2/strands/README.md).
 
 ## What it does
 

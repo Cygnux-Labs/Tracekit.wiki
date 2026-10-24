@@ -61,7 +61,7 @@ print only the verdict):
 `uvx` (from [uv](https://docs.astral.sh/uv/)) runs the Python verifier of that version without installing it; `npx`
 runs the TypeScript one (Node ≥ 20.12), which lists itself first. The page is the TypeScript verifier too: its Content
 Security Policy lets it load and send nothing, so the bundle never leaves your browser. For evidence, use a copy you
-checked against the release (`gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`, [releasing](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/RELEASING.md#verifying-a-release)).
+checked against the release (`gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`, [releasing](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/RELEASING.md#verifying-a-release)).
 
 ## Verify in your browser
 

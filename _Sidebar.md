@@ -54,6 +54,7 @@
 - [Gemini CLI's sandbox](Integrations-Gemini-Sandbox)
 - [Google ADK](Integrations-Google-ADK)
 - [Haystack](Integrations-Haystack)
+- [Hermes Agent](Integrations-Hermes)
 - [LangChain v1](Integrations-LangChain)
 - [LiteLLM](Integrations-LiteLLM)
 - [LlamaIndex](Integrations-LlamaIndex)
@@ -100,6 +101,7 @@
 
 **Verify the evidence**
 
+- [Tracekit for auditors](For-Auditors)
 - [Reading a v2 verify report](Verdicts)
 - [Evidence format v2](Format-v2)
 - [Auditor guide](Auditor-Guide)
@@ -134,11 +136,13 @@
 
 - [Demos](Demos)
 - [Agent approvers within bounds](Demos-Agent-Approvers)
+- [A production bucket](Demos-Cloud-Storage)
 - [Completeness and tamper evidence](Demos-Completeness)
 - [Detection and containment](Demos-Containment)
 - [Network coverage: an egress observer](Demos-Egress)
 - [Guardrails: allow, deny, or ask a person](Demos-Guardrails)
 - [MCP tools, gated and recorded](Demos-MCP)
+- [A production volume](Demos-Pocketos)
 - [Prompt injection held by provenance](Demos-Prompt-Injection)
 - [Why: which input caused the action](Demos-Why)
 

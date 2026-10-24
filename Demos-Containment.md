@@ -12,11 +12,11 @@ tracekit verify run.tkb --trust trust.json
 
 **What the record shows.** `incident.opened` (trigger `sequence`, TK-Q001, `mode: enforce`, `actions: [hold]`,
 citing both decisions), `run.held`, the upload's second `policy.decision` with the incident's id, the person's
-`approval` (reject) and `run.resumed` naming who ended the hold. [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/containment/verify.txt) recomputes the incident from
+`approval` (reject) and `run.resumed` naming who ended the hold. [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/containment/verify.txt) recomputes the incident from
 the bundle's records and policy snapshot: `1 checked against the bundle`.
 
 **Why it matters.** Rules judge one call at a time; an exfiltration is often two harmless-looking calls. Detection
 runs in the signer, so the hold lands before the second call can run, and an auditor can check it was honoured.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/containment/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/examples/v2/demos/containment.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/containment/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/v2/demos/containment.py) ·
 [incidents](Incidents)

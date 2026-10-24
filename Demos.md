@@ -2,9 +2,9 @@
 
 ![Tracekit in a terminal: guardrails, a prompt injection held, a tampered bundle failing verification, and tracekit why](images/demos/highlights.gif)
 
-The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
+The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
 terminal and `tracekit verify` on each bundle; the GIF above is an 85 s highlights reel. Both are recorded with
-[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.1/docs/demos/highlights.tape):
+[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/highlights.tape):
 `vhs docs/demos/tour.tape` from the repo root.
 
 Recorded runs of Tracekit's main use cases, offline: mock models, scripted approvals, and every "outside" host on
@@ -21,6 +21,8 @@ In story order: what the agent did, how it is controlled, the proof, and why it 
 | Control | [Prompt injection](Demos-Prompt-Injection) | A planted instruction to email data out is held because its recipient came only from a fetched page (provenance) |
 | Control | [Agent approvers](Demos-Agent-Approvers) | A reviewer agent clears only calls within its bounds; people answer the rest, and a person's reject sticks |
 | Control | [Detection and containment](Demos-Containment) | A secret read then an upload opens a signed incident; the run is held until a person resumes it |
+| Control | [A production bucket](Demos-Cloud-Storage) | After a public incident: a coding agent's upload to a production bucket, its delete and its purge of every version all wait for a person |
+| Control | [A production volume](Demos-Pocketos) | After a public incident: a coding agent's `volumeDelete` call to Railway's GraphQL API waits for a person, who rejects it; it never runs |
 | Proof | [Completeness and tamper evidence](Demos-Completeness) | A call decided but never completed becomes a signed gap; one byte changed in the bundle fails verification |
 | Proof | [Network coverage](Demos-Egress) | An egress observer outside the agent records the hosts a run reached; one no call explains is flagged |
 | Why | [Why](Demos-Why) | Of three untrusted inputs that all reached an exfiltration email, replays show which one caused it |
@@ -32,7 +34,7 @@ cd docs/demos/containment && tracekit verify run.tkb --trust trust.json
 ```
 
 Run a demo yourself: the command is in its README (from a checkout, after `pip install -e .`, which needs pip 21.3 or newer). The demos that start a
-signer from their own `signer.yaml` (prompt injection, agent approvers, containment, egress) need macOS or Linux: you
+signer from their own `signer.yaml` (prompt injection, agent approvers, containment, a production bucket, a production volume, egress) need macOS or Linux: you
 reach that signer as your uid on a Unix socket.
 
 Regenerate every folder, each demo against a fresh signer in a temp dir (never your own), or check them without
