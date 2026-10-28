@@ -752,7 +752,7 @@ signed findings (`reviews`, and the `Findings:` line) and live constraints (`con
 takes no monitor reports, revocations or v1 ledger. Both verifiers implement the non-critical slot and the upgrade
 lines alike (§9, §11); the browser page reports exactly what the TypeScript CLI does. For evidence, check the page you
 open against the release first: `gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`
-([releasing](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/RELEASING.md#verifying-a-release)).
+([releasing](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/docs/RELEASING.md#verifying-a-release)).
 
 **Agreement.** `tests/test_ts_verifier.py` builds bundles with the real signer (honest runs: dev, witnessed, with a
 gap, with an approval, a run-set; and mutated copies: edited, dropped and reordered records, swapped signatures, a

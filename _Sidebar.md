@@ -98,6 +98,7 @@
 - [Record-key issuer](Issuer)
 - [Signer observability](Observability)
 - [Viewer](Viewer)
+- [Event Horizon](Horizon)
 - [Viewer 1.4](Viewer-1.4)
 - [tracekit why: causal investigation and replay](Tracekit-Why)
 - [Migrating](Migration)

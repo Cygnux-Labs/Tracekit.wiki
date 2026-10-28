@@ -12,5 +12,6 @@ Each run exports as one `.tkb` bundle that anyone can verify offline, against ke
 - [How Tracekit works](How-Tracekit-Works): the design, one concept per page, in reading order
 - [Integrations](Integrations): frameworks, sandboxes and gateways
 - [Reading a v2 verify report](Verdicts): what each line of `tracekit verify` means
+- [Event Horizon](Horizon): the map of where your agents went, and how we know
 - [Deploying the signer](Deploy): a signer the agent can't reach
 - [FAQ and limits](FAQ): what a verified run proves, and what it doesn't

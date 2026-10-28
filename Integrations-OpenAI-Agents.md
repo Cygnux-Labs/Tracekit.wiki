@@ -1,6 +1,6 @@
 # OpenAI Agents SDK (signer RPC)
 
-> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tests/adapter_contract.py) against the pinned library on every push to main
+> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/tests/adapter_contract.py) against the pinned library on every push to main
 > and every pull request ([what's stable](Support)).
 
 `tracekit.integrations.openai_agents.TracekitAgents` gates the tools of an OpenAI Agents SDK (Python) agent. Before

@@ -235,7 +235,7 @@ indentation.
 
 ## Asking an agent
 
-The [`tracekit-graph` skill](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/plugin/skills/tracekit-graph/SKILL.md) answers from `graph.json`, gives each claim's
+The [`tracekit-graph` skill](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/plugin/skills/tracekit-graph/SKILL.md) answers from `graph.json`, gives each claim's
 grade and record, and reads the report's first section before answering.
 
 ## Limits

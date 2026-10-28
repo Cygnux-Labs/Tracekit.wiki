@@ -22,5 +22,5 @@ typed, so the same mutation in a body read from a file (`-d @mutation.json`) or 
 isn't held ([what TK-A001 reads](Policy#packs-shipped)); give an agent no token that can delete
 production volumes.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/demos/pocketos/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/v2/demos/pocketos.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/docs/demos/pocketos/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/examples/v2/demos/pocketos.py) ·
 [packs](Policy#packs-shipped) · [limits](Limits)

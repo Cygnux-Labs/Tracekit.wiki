@@ -82,7 +82,7 @@ as a separate adversary that witnesses and monitors keep honest.
 ## Reference
 
 [Witnesses](Witnesses) · [monitor](Monitor) · the witness client:
-[`tracekit/tlog_witness.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/tlog_witness.py) · anchors: [`tracekit/anchor/`](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/anchor)
+[`tracekit/tlog_witness.py`](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/tlog_witness.py) · anchors: [`tracekit/anchor/`](https://github.com/Cygnux-Labs/Tracekit/tree/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/anchor)
 
 ---
 

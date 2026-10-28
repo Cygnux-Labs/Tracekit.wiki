@@ -33,7 +33,7 @@ with Client().run(agent="support-agent") as run:
 Construct the plugin yourself: `tracekit.instrument()` doesn't add it. An `AsyncRunHandle` works as well as a
 `RunHandle`. List it first in `plugins` (a warning says so when it isn't): ADK runs plugin callbacks in that order and
 stops at the first that answers. Then `tracekit last` exports and verifies the run. A runnable offline example (a
-scripted model, no API key): [`examples/v2/google_adk`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/v2/google_adk/README.md).
+scripted model, no API key): [`examples/v2/google_adk`](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/examples/v2/google_adk/README.md).
 
 ## What it does
 

@@ -15,7 +15,7 @@ synthetic and written by the authors. They show how the mechanisms behave, not h
 agents and projects. The v0.1 paper's experiments (14 Claude Code runs, seeded faults, hook latency) were ported to
 v0.2 as E2, E4 and E5, with different scenarios and numbers.
 
-The [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/report/tracekit-v2.md) presents E1, E4, E8, E9, E10, E11, E12, E14, E15 and E16 in tables generated
+The [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/report/tracekit-v2.md) presents E1, E4, E8, E9, E10, E11, E12, E14, E15 and E16 in tables generated
 from `eval/results/` by `report/tables.py`.
 
 Timings depend on the machine. E2's are from Linux x86_64, Python 3.13, with a dev-mode signer on the same host; E9's,

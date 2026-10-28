@@ -20,7 +20,7 @@ Using sandbox-runtime without Claude Code? Its proxy can ask Tracekit about ever
 
 ## Setup
 
-Turn both on. Tracekit first (`tracekit init --dev --v2`, or the [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/plugin/README.md)), then the sandbox in
+Turn both on. Tracekit first (`tracekit init --dev --v2`, or the [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/plugin/README.md)), then the sandbox in
 `~/.claude/settings.json` (or with `/sandbox`):
 
 ```json

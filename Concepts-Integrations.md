@@ -67,7 +67,7 @@ in a server, see the [quickstarts](Quickstart).
 | OpenTelemetry | Spans imported as tier T3 evidence (receipt only); runs exported as spans carrying record hashes | Experimental |
 
 Pydantic AI, Google ADK, Strands Agents, LlamaIndex, Haystack and Microsoft Agent Framework share one gate,
-[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
+[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
 minutes), consume, record the outcome, and refuse the call when Tracekit itself fails. A fix to how calls are decided
 lands in all six. Each is tested against the real library but not yet run through the shared contract suite.
 
@@ -139,8 +139,8 @@ Running two open-source agents through Tracekit ([case study](Case-Study-OSS-Age
 ## Reference
 
 [Quickstarts](Quickstart) · [coding agents](Coding-Agents) · [OpenTelemetry](OpenTelemetry) ·
-[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/integrations) ·
-autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/autowire.py)
+[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/integrations) ·
+autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/autowire.py)
 
 ---
 
