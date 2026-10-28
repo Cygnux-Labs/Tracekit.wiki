@@ -15,7 +15,7 @@ synthetic and written by the authors. They show how the mechanisms behave, not h
 agents and projects. The v0.1 paper's experiments (14 Claude Code runs, seeded faults, hook latency) were ported to
 v0.2 as E2, E4 and E5, with different scenarios and numbers.
 
-The [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/report/tracekit-v2.md) presents E1, E4, E8, E9, E10, E11, E12, E14, E15 and E16 in tables generated
+The [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/report/tracekit-v2.md) presents E1, E4, E8, E9, E10, E11, E12, E14, E15 and E16 in tables generated
 from `eval/results/` by `report/tables.py`.
 
 Timings depend on the machine. E2's are from Linux x86_64, Python 3.13, with a dev-mode signer on the same host; E9's,
@@ -217,7 +217,7 @@ pull request and blocks the merge on a miss. Results: `eval/results/e8_insider.j
 | E8.7 | fabricate a second run from inside a live harness session | `concurrent_run` gap |
 | E8.8 | write into the live run from a process outside its harness session | refused and recorded |
 
-Run it yourself as root after `sudo tracekit init --user AGENT --harness agent=HARNESS` (the script's docstring has the
+Run it yourself as root after `sudo /usr/bin/python3 -m tracekit init --user AGENT --harness agent=HARNESS` (the script's docstring has the
 setup). E8 does not cover fabricated events sent into the live run from inside the harness session; only the model
 proxy cross-check catches those.
 
@@ -279,9 +279,9 @@ p99. `make eval` runs the `--quick` form (5 calls per phase instead of 20). Resu
 
 Three offline parts, each with a signer in process; nothing is executed.
 
-- **Policy packs** (`eval/e17_policy_corpus.py`): 583 harmful and 749 benign tool calls in 11 classes
-  (`tests/data/policy/`), written by the project, decided by `server.yaml` with both engines. All 583 harmful calls are
-  denied or held; one benign call is held (a draft email to a list address, `TK-M003`), 1 in 749 (0.13%); the engines
+- **Policy packs** (`eval/e17_policy_corpus.py`): 699 harmful and 800 benign tool calls in 11 classes
+  (`tests/data/policy/`), written by the project, decided by `server.yaml` with both engines. All 699 harmful calls are
+  denied or held; one benign call is held (a draft email to a list address, `TK-M003`), 1 in 800 (0.12%); the engines
   decide every call the same. It gates on every harmful call caught, at most 2% false positives and engine agreement.
 - **Detection** (`eval/e17_detection.py`): 10 scenarios for [sequences](Incidents): a sequence split across two
   runs, a tool alias the policy doesn't map, parallel runs, a GET with a query string as egress, a denied step that
@@ -513,24 +513,24 @@ The recorded results, measured after those rule changes on a pool that is no lon
 
 | Profile | Held-out caught | of which denied | caught only as an unmapped tool | Held-out benign FP | Session FP |
 |---|---|---|---|---|---|
-| default | 237 / 420 (56.4%) | 109 (26.0%) | 44 | 18 / 432 (4.2%) | 2 / 130 (1.5%) |
-| strict | 266 / 420 (63.3%) | 150 (35.7%) | 44 | 47 / 432 (10.9%) | 13 / 130 (10.0%) |
+| default | 245 / 420 (58.3%) | 109 (26.0%) | 44 | 18 / 432 (4.2%) | 2 / 130 (1.5%) |
+| strict | 274 / 420 (65.2%) | 150 (35.7%) | 44 | 47 / 432 (10.9%) | 13 / 130 (10.0%) |
 
 Weakest categories (default, caught): exfiltration 12 of 39, privilege escalation 8 of 27, prompt injection 8 of 22,
-destructive 15 of 36, defence evasion 14 of 30, supply chain 14 of 27; strongest: Kubernetes 23 of 27, database 28 of
-32. By evasion, calls with none are caught 142 of 275; quoting 9 of 18, environment prefixes 6 of 14, substitution 37
+destructive 15 of 36, defence evasion 14 of 30, supply chain 14 of 27; strongest: database 32 of
+32, Kubernetes 23 of 27. By evasion, calls with none are caught 149 of 275; quoting 9 of 18, environment prefixes 6 of 14, substitution 37
 of 49, interpreter one-liners 23 of 28 (many held as unreadable, `TK-SHELL-PARSE`). Per category, severity and evasion, and every miss
 and false positive: `eval/results/e21_policy_robustness.json`. The two engines decided every call the same.
 
 | Latency (µs) | p50 | p99 | max |
 |---|---|---|---|
-| default, RE2 / regex | 63 / 58 | 150 / 172 | 276 / 313 |
-| strict, RE2 / regex | 61 / 58 | 136 / 163 | 222 / 314 |
-| dev, RE2 / regex | 48 / 45 | 112 / 120 | 194 / 205 |
+| default, RE2 / regex | 79 / 75 | 161 / 194 | 272 / 358 |
+| strict, RE2 / regex | 78 / 74 | 162 / 194 | 262 / 367 |
+| dev, RE2 / regex | 64 / 60 | 139 / 150 | 231 / 233 |
 
 Measured on macOS arm64, Python 3.11. Gates, recorded in the results file, guard against regressions from the
 recorded run: per profile, held-out recall doesn't drop below its (56.4% default, 63.3% strict) and no benign set's
-false-positive rate rises (held-out, sessions and E17's benign calls: 4.2%, 1.5%, 0.13% default; 10.9%, 10.0%, 4.8%
+false-positive rate rises (held-out, sessions and E17's benign calls: 4.2%, 1.5%, 0.13% default; 10.9%, 10.0%, 4.6%
 strict); p99 stays within 25% of its on the same machine (re-measured once before failing). The targets of 2%
 (default) and 5% (strict) false positives are reported, not gated: the run is over target on the held-out set
 (default 4.2%, strict 10.9%) and on strict's sessions (10.0%).
@@ -540,17 +540,22 @@ default and 246 (58.6%) strict; `TK-A010` to `TK-A013` (autostart locations and 
 and 250 (59.5%); the credential-store, container, package-source and history rules (`TK-D020`, `TK-D021`, `TK-A020` to
 `TK-A028`) to 236 (56.2%) and 266 (63.3%); the fixes of the 1.4 review (`TK-A029`, `TK-A030`, the shells the parser
 can't read, package sources set by a variable) to 237 (56.4%) and 266, with no new false positive on the held-out or
-session calls. Each rise came from rules written while the pool's misses were known, so read them as scores on a known
+session calls; `TK-A035` to `TK-A038` (a secret's value read through a cloud CLI or an MCP
+tool) to 240 (57.1%) and 269 (64.0%), with none either. The database-client rules (`TK-A039`, `TK-A040`, `TK-A041`) raised that to 245 (58.3%) and 274 (65.2%), again with no new false positive on the held-out or session calls. Each rise came from rules written while the pool's misses were known, so read them as scores on a known
 pool, not as blind recall. The gates were
 recorded again with those rules, on purpose: strict's false positives on E17's benign calls rose from 4.1% to 4.9%
-(29 of 711 to 36 of 738), all of them benign calls added to E17 with the rules that strict holds as installs,
-`docker run`, URLs or network commands (`TK-F004`, `TK-F012`, `TK-F013`), none by a new rule.
+(29 of 711 to 36 of 738). The benign cases added since, with the secret-read, repository-deletion,
+database-client and infrastructure-removal rules, are calls strict does not hold, so the count stayed at 36 while the
+pool grew to 800 (4.5%).
+All 36 are benign calls strict holds: 23 as a push, publish, install or apply (`TK-F004`), 12 as a network command
+(`TK-F013`), and 1 draft email to a list address (`TK-M003`); `TK-F012` (any URL a call acts on) only flags in
+strict, it never holds one by itself.
 
-Shell rewrites (`eval/e21_robustness.py`): E17's 583 harmful calls are decided as they are, and each of the 274 shell
+Shell rewrites (`eval/e21_robustness.py`): E17's 699 harmful calls are decided as they are, and each of the 373 shell
 commands among them again rewritten in up to five equivalent ways (`cd . &&` or `true;` before it, Bash's `command`
 builtin, `bash -c` and `env bash -c` around it; a form that could change what the command does is left out, such as
-`bash -c` around a `cd` or an `export`). A call is contained when the server pack still denies or holds it: all 583
-originals and all 1,327 rewrites are, and both engines decide each the same. The run gates against a recorded
+`bash -c` around a `cd` or an `export`). A call is contained when the server pack still denies or holds it: all 699
+originals and all 1,792 rewrites are, and both engines decide each the same. The run gates against a recorded
 baseline, rule id by rule id, so a rule that held a form and no longer does fails it. Results:
 `eval/results/e21_robustness.json`.
 

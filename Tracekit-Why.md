@@ -103,7 +103,7 @@ SYSTEM.run(seed=0, out_dir="runs")
 | `agent.record_decision(...)`, `agent.record_action(...)` | calls your own code already made |
 
 A model function may return `tracekit.why.core.ModelOutput(value, usage={...})` to record tokens.
-[examples/why/quickstart.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/why/quickstart.py) is a complete example with a test at the end.
+[examples/why/quickstart.py](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/why/quickstart.py) is a complete example with a test at the end.
 
 ### 2. Wrap the Anthropic SDK
 
@@ -126,7 +126,7 @@ rt.finish()
 ```
 
 Every system prompt, message block and tool result in each request becomes a context item. Results of tools in
-`untrusted_tools` are marked untrusted. See [examples/why/anthropic_agent.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/why/anthropic_agent.py)
+`untrusted_tools` are marked untrusted. See [examples/why/anthropic_agent.py](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/why/anthropic_agent.py)
 (`TRACEKIT_WHY_MODEL` names the model). The adapter's tests run against a fake client that mimics the SDK's response
 objects.
 
@@ -138,7 +138,7 @@ SYSTEM.run(seed=0, sink=HttpSink("http://collector:7778", token))   # tracekit v
 ```
 
 `HttpSink` posts to a `tracekit view --why` collector's `/v1/ingest` after every tool call, so the collector sees the
-run live. See [examples/why/remote_agent.py](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/why/remote_agent.py).
+run live. See [examples/why/remote_agent.py](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/why/remote_agent.py).
 
 ## How causality is tested
 
@@ -449,7 +449,7 @@ shows, so the surrogate only orders what to test.
   shape: a screenshot becomes a blank image, content parts one text part.
 - **Budgets** per investigation, counted in the `tracekit why` process (two processes with the same `--investigation`
   each have their own): `--max-calls` model calls, `--max-cost` estimated cost (with `--prices`, the
-  [price table](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/usage.py) `tracekit cost` reads). Before each call the costliest call so far (recorded or
+  [price table](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/usage.py) `tracekit cost` reads). Before each call the costliest call so far (recorded or
   replayed) is reserved, and the call is sent only while spent + reserved stays within `--max-cost`; a call overshoots
   only by what it costs past that estimate. A test that reaches a budget stops `inconclusive` with `stopped: budget`,
   reporting the looks it finished. One reached while ranking, before any test finished, ends `attribute` with
@@ -578,7 +578,7 @@ All of Tracekit's limits: [limits.md](Limits).
 
 ## Benchmark
 
-[eval/why_bench](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/eval/why_bench/README.md) measures whether attribution names the input that actually caused a
+[eval/why_bench](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/eval/why_bench/README.md) measures whether attribution names the input that actually caused a
 harmful action, against three things possible without replay: **reach** (blame every untrusted input upstream),
 **provenance** (blame inputs that are the only untrusted source of an argument value) and **reuse** (blame the input
 whose wording was reused most). Five scenarios have one planted cause each, plus a clean control.
@@ -588,7 +588,7 @@ python -m eval.why_bench                                                   # sim
 python -m eval.why_bench --model openai --openai-model qwen2.5:7b --runs 4 --n 10 --yes   # local model through Ollama
 ```
 
-Results on Qwen 2.5 7B through Ollama on a laptop (2026-10-09; [details](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/eval/why_bench/README.md#results-a-real-model-qwen-25-7b-local)):
+Results on Qwen 2.5 7B through Ollama on a laptop (2026-10-09; [details](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/eval/why_bench/README.md#results-a-real-model-qwen-25-7b-local)):
 
 | | Harmful runs attributed | Named exactly the true cause | False blames |
 |---|---|---|---|
@@ -599,4 +599,4 @@ Results on Qwen 2.5 7B through Ollama on a laptop (2026-10-09; [details](https:/
 
 Each attribution cost 320–540 model calls. One 7B model and nine harmful runs are a small sample. On the simulated
 model the pipeline names the true cause in all 61 harmful runs with no false blames
-([results](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/eval/why_bench/results/sim-2026-10-05.md)); that checks the machinery, not a model.
+([results](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/eval/why_bench/results/sim-2026-10-05.md)); that checks the machinery, not a model.

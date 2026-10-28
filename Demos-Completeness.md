@@ -11,11 +11,11 @@ tracekit verify run.tkb --trust trust.json
 ```
 
 **What the record shows.** Two `policy.decision` records (allow), one `tool.result` (call-1) and the gap naming
-call-2. [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/completeness/verify.txt): `Integrity: VERIFIED` with a `[WARN] gaps` line. In the
-[transcript](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/completeness/transcript.txt) the one-byte copy fails: `[FAIL] manifest`, `[FAIL] signatures` (hash does not match the
+call-2. [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/demos/completeness/verify.txt): `Integrity: VERIFIED` with a `[WARN] gaps` line. In the
+[transcript](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/demos/completeness/transcript.txt) the one-byte copy fails: `[FAIL] manifest`, `[FAIL] signatures` (hash does not match the
 event), `Integrity: FAILED`.
 
 **Why it matters.** A trace that holds only what arrived can't tell "never ran" from "lost". The signer names the
 call that is unaccounted for, and nobody can move that gap to another call, or remove it, and still verify.
 
-[the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/v2/demos/completeness.py) · [reading a verify report](Verdicts)
+[the example](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/v2/demos/completeness.py) · [reading a verify report](Verdicts)

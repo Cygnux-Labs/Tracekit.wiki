@@ -1,6 +1,6 @@
 # Claude Agent SDK (signer RPC)
 
-> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tests/adapter_contract.py) against the pinned library on every push to main
+> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tests/adapter_contract.py) against the pinned library on every push to main
 > and every pull request ([what's stable](Support)).
 
 `tracekit.integrations.claude_agent_sdk.tracekit_hooks` gates the tools of a Claude Agent SDK (Python) agent. Before

@@ -24,7 +24,7 @@ real library on every push to main and every pull request; each experimental pag
 | LlamaIndex | Experimental | [LlamaIndex](Integrations-LlamaIndex) |
 | Haystack | Experimental | [Haystack](Integrations-Haystack) |
 | Microsoft Agent Framework | Experimental | [Microsoft Agent Framework](Integrations-Microsoft-Agent-Framework) |
-| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/sdk/typescript/README.md) |
+| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/sdk/typescript/README.md) |
 
 Another agent: record its calls with the SDK's run handle ([custom agent](Quickstarts-Custom)).
 
@@ -33,9 +33,16 @@ Another agent: record its calls with the SDK's run handle ([custom agent](Quicks
 | Agent | Status | Guide |
 |---|---|---|
 | Claude Code hooks (`tracekit init --dev --v2`) | Stable | [quickstart](Quickstart) |
-| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/plugin/README.md) |
+| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/plugin/README.md) |
 | Codex CLI, Cursor, Gemini CLI, OpenCode | Experimental | [coding agents](Coding-Agents) |
+| goose (`tracekit init --dev --v2 --agent goose`) | Experimental | [coding agents](Coding-Agents#on-the-v2-signer) |
+| Qwen Code (`tracekit init --dev --v2 --agent qwen`) | Experimental | [coding agents](Coding-Agents) |
+| Factory Droid (`tracekit init --dev --v2 --agent droid`) | Experimental | [coding agents](Coding-Agents) |
+| Antigravity CLI (`tracekit init --dev --v2 --agent antigravity`) | Experimental | [Antigravity CLI](Coding-Agents#antigravity-cli) |
 | Hermes Agent plugin | Experimental | [Hermes Agent](Integrations-Hermes) |
+
+The goose, Qwen Code, Factory Droid and Antigravity CLI hooks are written to each harness's published hook
+documentation and tested against payloads in that shape, not yet in a live session of the tool.
 
 ## Sandboxes, gateways and sensors
 
@@ -48,11 +55,11 @@ pack. What each one records: [sandboxes, gateways and sensors](Concepts-Integrat
   [Codex's sandbox](Integrations-Codex-Sandbox), [Gemini CLI's sandbox](Integrations-Gemini-Sandbox),
   [E2B](Integrations-E2B), [microsandbox](Integrations-microsandbox),
   [Kubernetes agent-sandbox](Integrations-Agent-Sandbox).
-- MCP gateways: [agentgateway](Integrations-agentgateway), [LiteLLM](Integrations-LiteLLM),
+- Agent and MCP gateways: [A2A gateway](A2A), [agentgateway](Integrations-agentgateway), [LiteLLM](Integrations-LiteLLM),
   [Docker MCP Gateway](Integrations-Docker-MCP-Gateway), [Wassette](Integrations-Wassette).
 - Kernel sensors: [Tetragon](Integrations-Tetragon), [Falco](Integrations-Falco).
 
-Tracekit's own [MCP gateway](MCP-Gateway), [LLM gateway](LLM-Gateway), [tool executor](Executor) and
+Tracekit's own [A2A gateway](A2A), [MCP gateway](MCP-Gateway), [LLM gateway](LLM-Gateway), [tool executor](Executor) and
 [egress observer](Egress) (experimental) record calls out of the agent's process.
 
 ## OpenTelemetry and remote agents
@@ -65,6 +72,6 @@ Tracekit's own [MCP gateway](MCP-Gateway), [LLM gateway](LLM-Gateway), [tool exe
 
 The v1 laptop signer (`tracekitd`) has its own adapters for any function, LangChain callbacks and MCP client sessions:
 [adapters](Adapters) (experimental; new agents use the frameworks above). The `contrib/` packages build on the v1
-path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/contrib/onchain/README.md),
-[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/contrib/proofpack/README.md) and
-[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/contrib/query/README.md).
+path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib/onchain/README.md),
+[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib/proofpack/README.md) and
+[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib/query/README.md).

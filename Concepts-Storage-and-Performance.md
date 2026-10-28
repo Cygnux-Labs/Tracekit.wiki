@@ -61,7 +61,7 @@ writes stop until a restart. Every time the store is opened, the last 1,024 sign
 
 The signer figures are a short run on one macOS machine and are informational. The design's targets (p99 at most 5 ms
 per call, at least 1,000 events a second) are enforced on Linux in CI; on that run Postgres's p99 is just over the
-target. Full tables: [evaluation](Evaluation) and the [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/report/tracekit-v2.md).
+target. Full tables: [evaluation](Evaluation) and the [technical report](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/report/tracekit-v2.md).
 
 Default quotas per caller identity: 200 events a second (bursts of 400), 100 open runs, 100 pending approvals, 8
 approval waits at once, and 64 event streams per run. Calls a gateway makes for its clients count per gateway and
@@ -71,7 +71,7 @@ client, so one agent behind a shared gateway can't use up every other agent's bu
 ## Reference
 
 [Deployment: storage and durability](Deploy) · [doctor](Doctor) · the writer:
-[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/signer/pipeline.py) · storage: [`tracekit/storage/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/tracekit/storage)
+[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/signer/pipeline.py) · storage: [`tracekit/storage/`](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/storage)
 
 ---
 

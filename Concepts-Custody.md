@@ -78,7 +78,7 @@ It also takes SOCKS5 on the same port, which is how [E2B](Integrations-E2B) and
 reports the hosts each run reached, and the signer records them. A host no recorded call explains
 becomes `reconcile.unexplained_effect`. A policy's `explains` entries list hosts a tool's own dependencies reach (a
 package index for an install command, for example). If the observer stops reporting for 90 seconds, the signer writes
-`observer_lost`. On Linux system mode, `sudo tracekit init --v2 --user AGENT --egress` adds a firewall rule so the
+`observer_lost`. On Linux system mode, `tracekit init --v2 --user AGENT --egress`, run as root, adds a firewall rule so the
 agent's user can only reach the network through the observer. Setup: [egress](Egress).
 
 ## Choosing what to deploy
@@ -100,8 +100,8 @@ recorded outside the agent: agentgateway, LiteLLM, NVIDIA OpenShell and sandbox-
 ## Reference
 
 [Executor](Executor) · [MCP gateway](MCP-Gateway) · [gateway](LLM-Gateway) · [egress](Egress) ·
-code: [`tracekit/executor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/executor.py), [`tracekit/mcp_gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/mcp_gateway.py),
-[`tracekit/gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/gateway.py), [`tracekit/egress.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/egress.py)
+code: [`tracekit/executor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/executor.py), [`tracekit/mcp_gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/mcp_gateway.py),
+[`tracekit/gateway.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/gateway.py), [`tracekit/egress.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/egress.py)
 
 ---
 

@@ -74,6 +74,7 @@
 
 - [Policy reference](Policy)
 - [Approvals](Approvals)
+- [PCM 0.1: proof-carrying messages](Proof-Carrying-Messages)
 - [Findings](Findings)
 - [Reading the model's reasoning](Reasoning)
 - [Incidents and containment](Incidents)
@@ -87,6 +88,8 @@
 - [The compose stack](Deploy-Compose)
 - [Identity](Identity)
 - [Tool executor](Executor)
+- [A2A gateway](A2A)
+- [Latent transfers and C2C](C2C)
 - [MCP gateway](MCP-Gateway)
 - [LLM gateway](LLM-Gateway)
 - [Egress observation](Egress)
@@ -95,6 +98,7 @@
 - [Record-key issuer](Issuer)
 - [Signer observability](Observability)
 - [Viewer](Viewer)
+- [Viewer 1.4](Viewer-1.4)
 - [tracekit why: causal investigation and replay](Tracekit-Why)
 - [Migrating](Migration)
 - [Platforms](Portability)
@@ -107,6 +111,7 @@
 - [Auditor guide](Auditor-Guide)
 - [Sample evidence bundle](Sample-Bundle)
 - [Signing](Signing)
+- [tracekit graph: what agents did across runs](Graph)
 - [What Tracekit guarantees](Guarantees)
 
 **Security and privacy**

@@ -13,7 +13,7 @@ experimental.
 | Surface | What it covers |
 |---|---|
 | v2 signer, dev mode | `tracekit.instrument()`, `tracekit up/down/last`, `tracekit signer serve --dev`, file storage |
-| v2 signer, system mode on Linux | `sudo tracekit init --v2 --user AGENT`: the signer as its own OS user, file storage, uid and token callers |
+| v2 signer, system mode on Linux | `tracekit init --v2 --user AGENT` as root ([laptop system mode](Deploy#laptop-system-mode)): the signer as its own OS user, file storage, uid and token callers |
 | Python SDK | `tracekit.sdk` (`RunHandle`) and `tracekit.instrument()` |
 | Framework integrations | OpenAI Agents SDK, LangChain / LangGraph, Claude Agent SDK, MCP client wrapping: each runs the adapter contract against the pinned real library on every push to main and every pull request |
 | Claude Code hooks (v2) | `tracekit init --dev --v2` and system mode's hooks |
@@ -28,14 +28,17 @@ experimental.
 | Surface | Docs |
 |---|---|
 | `tracekit why`: investigation, replay, signed findings | [why](Tracekit-Why) |
+| `tracekit graph`: graph and report built from v2 bundles | [graph](Graph) |
 | Detection and containment: sequences and limits, holds, quarantine, suspensions, incidents, the webhook outbox | [incidents](Incidents), [webhooks](Webhooks) |
 | Argument provenance (`untrusted`, `from_untrusted`) | [policy](Policy#provenance-untrusted-and-from-untrusted) |
 | Readable reasoning: what the model said, recorded by the transcript tailer, the coding-agent hooks, the framework integrations and the LLM gateway | [reasoning](Reasoning) |
 | Live constraints: a limit the person's prompt states ("don't touch billing.py") held by the signer for the rest of the run (its grammar is tested against E20's phrase sets) | [policy](Policy#live-constraints) |
 | Agent approvers, the reference reviewer (`tracekit reviewer`), Slack approvals, passkey (WebAuthn) approvals | [approvals](Approvals) |
+| PCM 0.1, proof-carrying messages between agents: the four `pcm_*` RPCs, the Python verifier and SDK methods, `tracekit pcm verify` and `tracekit pcm demo` (no TypeScript verifier; the A2A gateway doesn't enforce them yet, a follow-up) | [PCM](Proof-Carrying-Messages) |
 | The signer's HTTPS transport and its OIDC, Kubernetes service-account and mTLS identities | [identity](Identity), [remote clients](Remote-Ingest) |
 | Postgres storage and multi-tenant signers | [deployment](Deploy) |
 | LLM gateway, tool executor, MCP gateway, egress observer | [gateway](LLM-Gateway), [executor](Executor), [MCP gateway](MCP-Gateway), [egress](Egress) |
+| The A2A gateway (`tracekit a2a-gateway`: `message/send`, `message/stream` and `tasks/get`, tested against an in-process A2A server, not a third-party one) and latent transfers (`run.transfer`, the C2C integration and `tracekit why transfer`, tested against a stand-in for C2C's `RosettaModel`, not C2C itself) | [A2A gateway](A2A), [latent transfers](C2C) |
 | The egress observer's SOCKS5 listener for E2B's and microsandbox's outbound proxies (tested against E2B's API description and microsandbox's source, not either running) | [E2B](Integrations-E2B), [microsandbox](Integrations-microsandbox) |
 | agentgateway: the `ext_mcp` processor (`tracekit ext-mcp`) and the import of its MCP spans (tested against the protocol and span attributes in agentgateway's source, not a running agentgateway) | [agentgateway](Integrations-agentgateway) |
 | Wassette behind the MCP gateway (its policy rule is tested against a stand-in with Wassette's tool names, not against Wassette in CI) | [Wassette](Integrations-Wassette) |
@@ -49,9 +52,10 @@ experimental.
 | The signer outside a Kubernetes agent-sandbox `Sandbox` (tested end to end on a kind cluster with agent-sandbox v1.0.7; not with a gVisor or Kata RuntimeClass) | [agent-sandbox](Integrations-Agent-Sandbox) |
 | System mode on macOS (`--experimental-macos`) | [platforms](Portability) |
 | Harness binding and the transcript tailer | [quickstart](Quickstart#system-mode-linux-macos-experimental) |
-| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/plugin/README.md) |
+| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/plugin/README.md) |
 | The sandbox-runtime decider (`tracekit srt-decider`; tested against a stand-in that speaks srt-proxy's decider protocol, not a released srt-proxy) | [sandbox-runtime](Integrations-Sandbox-Runtime) |
 | Codex CLI, Cursor, Gemini CLI and OpenCode 1.x hooks (checked against recorded hook payloads, OpenCode's written in its documented shape, not the live tools) | [coding agents](Coding-Agents) |
+| goose, Qwen Code, Factory Droid and Antigravity CLI hooks (written to each harness's published hook documentation and tested against payloads in that shape, not the live tools) | [coding agents](Coding-Agents) |
 | The Hermes Agent plugin (`integrations/hermes/`; tested against a stand-in for the sequential path of Hermes's agent loop and its plugin hook dispatch as v0.22.5's source defines them, not a running Hermes) | [Hermes Agent](Integrations-Hermes) |
 | CrewAI (tested against a stand-in, not the real library) and Browser Use (its real-library contract runs nightly only) | [CrewAI](Integrations-CrewAI), [Browser Use](Integrations-Browser-Use) |
 | Pydantic AI (tested against the real library; not yet run through `tests/adapter_contract.py`) | [Pydantic AI](Integrations-Pydantic-AI) |
@@ -64,6 +68,6 @@ experimental.
 | The import of OpenShell's OCSF events into each sandbox's run (tested with log batches built as OpenShell's exporter writes them, not a live OpenShell) | [OpenShell](Integrations-OpenShell#openshells-ocsf-events) |
 | The LiteLLM guardrail for LiteLLM's MCP gateway (tested against LiteLLM's guardrail interface as its source defines it, not a running proxy) | [LiteLLM](Integrations-LiteLLM) |
 | Docker's MCP Gateway as an upstream of the MCP gateway (tested against a stand-in for `docker mcp gateway run`, not Docker's gateway itself) | [Docker MCP Gateway](Integrations-Docker-MCP-Gateway) |
-| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
-| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/contrib) |
+| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
+| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/contrib) |
 | The v1 signer path: `tracekitd`, `tracekit init` without `--v2`, `tracekit observe`, v1 adapters. Verifying v1 bundles stays stable. | [coding agents](Coding-Agents), [signing](Signing) |

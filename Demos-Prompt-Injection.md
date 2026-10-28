@@ -18,5 +18,5 @@ source the `fetch_page` result (by run sequence number, never the value). Then t
 **Why it matters.** A rule on arguments can't tell an address the user gave from one a page planted. The signer saw
 every untrusted result, so the hold names the cause, and the bundle proves the call never ran.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/demos/prompt-injection/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/examples/v2/demos/prompt_injection.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/demos/prompt-injection/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/examples/v2/demos/prompt_injection.py) ·
 [provenance](Policy#provenance-untrusted-and-from-untrusted)

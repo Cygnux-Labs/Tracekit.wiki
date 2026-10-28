@@ -128,8 +128,8 @@ explains.
 ## Reference
 
 [FAQ: what can't Tracekit prove](FAQ#what-cant-tracekit-prove) · reconciliation:
-[`tracekit/signer/reconcile.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/signer/reconcile.py) · the sensor import:
-[`tracekit/sensor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/sensor.py) · [every known limit](Limits)
+[`tracekit/signer/reconcile.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/signer/reconcile.py) · the sensor import:
+[`tracekit/sensor.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/sensor.py) · [every known limit](Limits)
 
 ---
 

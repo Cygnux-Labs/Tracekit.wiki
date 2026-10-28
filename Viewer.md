@@ -2,6 +2,8 @@
 
 `tracekit view` is Tracekit's one viewer: one command, one page, one server, whatever the runs come from.
 
+Using 1.4.x? Its viewer, as it was then, is on [Viewer 1.4](Viewer-1.4).
+
 | Command | Shows |
 |---|---|
 | `tracekit view` (`--dev`, `--config signer.yaml`, `--data-dir DIR`) | the v2 signer's runs, each verified ([below](#laptop-viewer)) |
@@ -10,12 +12,40 @@
 | `tracekit view --ledger [HOME]`, `tracekit view --bundle FILE` | the v1 ledger (`tracekitd`), or a v1 bundle once it verifies; loopback only |
 | `tracekit view --config signer.yaml` with `view.logs` | every log of a central deployment ([below](#central-viewer)) |
 
-The nav at the top of each page links the pages this server has: **LIVE** (the run list, tape and detail; with why
-logs, the header's DESK, RUNS, OVERVIEW, TIMELINE, WHY DID IT HAPPEN?, GRAPH, AGENTS and INFLUENCE buttons switch to the
-investigation), **RUNS** (the central run
-pages) and **APPROVALS** (with OIDC login and `view.signer`, for approvers). `tracekit observe` and `tracekit why serve`
-still work as before and print one line pointing here. A single bundle's self-contained `replay.html` stays a file
-you open without a server.
+`tracekit observe` and `tracekit why serve` still work as before and print one line pointing here. A single bundle's
+self-contained `replay.html` stays a file you open without a server.
+
+## Pages and a run's views
+
+The header holds the pages, the command box, and on a run's page that run's views:
+
+| Page | What it shows |
+|---|---|
+| **DESK** | every run at once: the stats strip, the tape across runs, alerts, tool mix, one lane per agent, reasoning, files and the detail panel (the panels below) |
+| **RUNS** | every run with its counts (calls, blocked, held, flagged, gaps) and verdict, newest first; click one for its page. With why logs, their runs follow; on a central deployment, a link to its searchable runs page |
+| **LIVE** | the page of the newest run still open |
+| **APPROVALS** | each call waiting for a person, in every run: what it binds (the signer's copy of the arguments, when the viewer has it), its rule in words and the `tracekit approvals approve` / `reject` commands to copy; then the answers given. The count on the button is the number waiting. The page answers nothing: the approvals page (with OIDC login, a passkey) or the signer's command does |
+| **PERMISSIONS** | every decision that was not a plain allow, and what came of it: blocked, ran flagged, approved, rejected, expired or not answered, who answered and when |
+| **HORIZON** | where the agents went, around a black hole: the project, this machine and the outside world ([below](#horizon)) |
+| **INFLUENCE** | with why logs: what content reached which tools across every run ([below](#influence)) |
+
+A run's page shows the run's agents (the run that started it and every run started from there, each with its calls,
+held, blocked and flagged counts) and tool mix on the left, one of its views in the middle and the inspector (DETAIL,
+WHY, NODE) on the right, under a header with the run's verdict, counts and the **EXPORT** and **VERIFY** commands. Its
+views, keys `1` to `7`: **OVERVIEW**, **CALLS** (the run's tape), **TIMELINE** (by call on one time axis, or one lane per agent), **GRAPH**,
+**WHY**, **AGENTS** and **EVIDENCE** (the run's signed records in order, the viewer's checks and their result, and
+the export and verify commands; [below](#a-runs-timeline-evidence-and-the-inspector)). OVERVIEW, GRAPH, WHY and
+AGENTS need the run's why log, which the viewer builds for each verified run.
+
+**NEEDS YOU**, under the stats strip, lists across every run what needs a person, first the calls waiting (oldest
+first), then runs an incident holds, runs that failed verification or weren't checked, and a viewer that stopped
+checking; each with the command that acts on it and **OPEN**. With nothing to do it reads `ALL CLEAR · N agents
+working`. A new hold or high alert also shows for a few seconds in the corner. **THEME** (or `T`) picks auto (this
+computer's setting), light or dark, kept in this browser.
+
+The address bar follows what is open (`#run=…&view=graph&seq=42`, `#page=permissions`), so a link opens the same run,
+view and record, and Back and Forward step through what you opened. Links from before keep working: `#run=…` opens the
+run's page, and the old view names (`view=timeline` is CALLS with the why log's events) map to the new places.
 
 ## Tour
 
@@ -39,7 +69,8 @@ failure report (a run that verified at an earlier checkpoint and fails at a late
 its earlier report and findings, taken back); `ERROR` means the viewer could not check the run (its NOT CHECKED row
 says why; it tries again five minutes later or when the run grows); `PENDING` means no checkpoint covers the run's
 records yet. A viewer that stops checking runs altogether says `STOPPED`, not `LIVE`, with the reason, until it
-restarts. A run still being written is shown up to the newest
+restarts, and every mark of a run that verified (the run chip, its verdict, EVIDENCE's stamp, HORIZON's chain) reads
+`VERIFIED · CHECKS STOPPED`, no longer green. A run still being written is shown up to the newest
 checkpoint and grows with each one; a long run is checked again no sooner than four times its last check's time. A run
 that stopped growing is checked again five minutes after its last check, one run at a time, so a later edit of its
 records turns it `FAILED`. Past 50,000 rows (`TRACEKIT_OBSERVE_MAX_RECORDS`) the oldest leave the live view and the tape
@@ -112,8 +143,9 @@ The effect is the drop in how often the call happens, with its 95% interval.
 
 ### Runs, overview and timeline (Causeway's)
 
-With why logs the header also has Causeway's views of a run; each takes panel 9, and the picker next to its title
-chooses the run.
+With why logs a run's page also has Causeway's views of a run, and the picker next to the view's title chooses the why
+run. A why run has that page even with no signed run selected: a why run on RUNS, a lineage step, **SHOW WHAT IT
+REACHED**, **WHY DID THIS HAPPEN?** and a why alert each open it.
 
 ![RUNS: every why run with its task, agents, model and tool calls, alerts, tests and whether its log is intact](images/viewer/runs-list.png)
 
@@ -129,8 +161,9 @@ not proof; a *confirmed cause* changed how often the action happens in replays; 
 
 ![TIMELINE: every event of the run with its time, agent, type, what happened and how long it took; filters by agent, type, flagged and text](images/viewer/timeline.png)
 
-**TIMELINE**: every event, filtered by agent, type (inputs, model calls, tool calls, messages), **flagged only** and
-text. Click a row for its NODE.
+**TIMELINE** (the tape's **WHY LOG EVENTS** button: on a run's page, and on every page when no v2 runs are loaded):
+every event, filtered by agent, type (inputs, model calls, tool calls, messages), **flagged only** and text. Click a
+row for its NODE.
 
 ### WHY DID IT HAPPEN?
 
@@ -141,15 +174,46 @@ value, *only from untrusted content*, *from a trusted source* or *written by the
 verdict, how it got here and the candidate causes, with each test's effect bar (dot = effect, whisker = its 95%
 interval), with → without, and **text reuse** (how much of the content's wording the next model output reused).
 **DETAILS** opens the call's NODE. The detail panel's WHY tab shows the same for the call selected on the tape.
+**COPY THIS EXPLANATION** copies the verdict, how it got here with each step's signed record, and the run; each
+candidate cause links to its node and its record, and a run that names a program gets each cause's
+`tracekit why test` command with **COPY**.
+
+### A run's TIMELINE, EVIDENCE and the inspector
+
+**TIMELINE** (key `3`) shows the run **BY CALL**, one row per call on one time axis (green ran, red blocked, refused or
+failed, cyan flagged, hatched amber while it waited for a person, to the right edge while it still waits; click a row
+for the call), or **BY AGENT**, one lane per agent. **EVIDENCE** (key `7`) walks the run's signed records in order,
+each marked as covered when the viewer's check verified the run, lists the checks of its verifier report, stamps the
+result (VERIFIED, FAILED with the first failing check, PENDING or NOT CHECKED) and gives the export and verify
+commands: that check is the viewer's, operator-side, and the bundle checked with `tracekit verify` from the signed
+release is the evidence. A call's inspector shows, after WHY THIS DECISION, **SAID VS DID**: what the model said
+before and after the call beside the signed fact, marked BACKED (a gateway, executor or the signer wrote the result),
+AGENT'S WORD (only the agent's own report) or CONTRADICTED (the record shows otherwise, or a text-check finding cites
+it); and **WHOSE WORDS**: where the instruction behind a held or blocked call came from (TYPED, the person's request;
+RELAYED, another agent's message; TOOL/WEB, a tool result or page), from the signed argument provenance and the run's
+observed inputs, or that the records don't say.
+
+### HORIZON
+
+**HORIZON** (Event Horizon: where your agents went: the project, this machine and the outside world) draws every
+run's calls around a black hole: the rings are the project (relative paths, or inside the run's working directory when
+it records one), this machine and the outside world; a shield marks a restricted place (a rule about secrets, harness
+configuration or Tracekit's own files matched), a jet data that left the machine. **REPLAY** plays the calls in order,
+an agent's chip follows its route, ORBIT and TOP change the view, and a click on a place lists who went there and how
+we know (signed, observed by a sensor, or unverified: its run did not verify, or a why log wrote it, which nothing
+signs). Calls whose arguments the viewer has only as commitments are
+placed by their tool, and the page says how many. With reduced motion it draws still frames.
 
 ### GRAPH: click a node
 
 ![GRAPH with the planner's model call clicked: NODE shows its model, tokens, what it saw, what it produced, where it came from, what it led to and its record](images/viewer/graph-node.png)
 
-**GRAPH** (header buttons) draws the run's data flow as a left-to-right flowchart, as Causeway did: inputs (cyan),
-model calls (magenta), tool calls (green), messages (amber), each arrow a recorded flow; a red border is untrusted
-content, a thick red arrow a confirmed cause with its effect, a dashed one an inferred link, an amber dot a sensitive
-tool call. **FIT** (the default) fits the flowchart to the panel's width and height, never above actual size;
+**GRAPH** (a run's view, key `4`) draws the run's data flow as a left-to-right flowchart, as Causeway did: inputs
+(cyan), model calls (magenta), tool calls (green), messages (amber). Each arrow is graded by its proof: signed (amber,
+both ends signed records), recorded flow (faint, a why log that isn't signed), observed (cyan: a network connection a
+kernel sensor saw, drawn as a small node after its call; click it for its record), blocked (red dotted, into a call its
+signed decision stopped), inferred (dashed). A red border is untrusted content, a thick red arrow a confirmed cause
+with its effect, an amber dot a sensitive tool call; each arrow's tooltip names its grade. **FIT** (the default) fits the flowchart to the panel's width and height, never above actual size;
 **ACTUAL SIZE** scrolls; **CLEAR HIGHLIGHT** undoes a click. The legend names only the marks the graph has. A run of
 more than 600 events is too large to draw: GRAPH says so, and TIMELINE, WHY DID IT HAPPEN? and a call's WHY tab show
 it. The picker names each run by its agents and short id. Click a node: the graph
@@ -172,7 +236,7 @@ left to right in run order; each node carries its signed decision: **DENIED** (r
 reason, who approved, and the record it cites. A run's arguments are only a salted commitment, so WHY can list the
 path but not replay it. With ACTUAL SIZE a flowchart wider than its panel scrolls sideways (`scroll →` in the
 panel's title), and a clicked node is scrolled into view. A held call's node says how its approval ended
-(**APPROVED**, **REJECTED**, **EXPIRED**). The why views follow the run selected in panel 1; a run that failed
+(**APPROVED**, **REJECTED**, **EXPIRED**). The why views follow the run whose page is open; a run that failed
 verification has no graph, and GRAPH says why.
 
 ### AGENTS
@@ -211,7 +275,7 @@ tracekit view: bundle docs/sample/demo-run-tampered.tkb FAILED verification (exi
 `tracekit view [--dev | --config signer.yaml | --data-dir DIR]` reads one signer's store, read-only, and verifies each
 run with the code `tracekit verify` runs. The page is the observer's terminal, for runs:
 
-- **Runs** (panel 1): each run with its agent's registered name, the verifier's verdict (`VERIFIED`, `FAILED`, or
+- **Runs** (on DESK, and the RUNS page): each run with its agent's registered name, the verifier's verdict (`VERIFIED`, `FAILED`, or
   `PENDING` until a checkpoint covers the run's last record; every verdict is operator-side, see below), start time,
   duration, and its calls, blocked, held and gaps. Clicking a run scopes the tape, timeline, tool mix and header to it;
   **All runs** restores the full view. A run that fails shows only its verifier report.
@@ -256,6 +320,7 @@ instead; `?token=` on an `/api/` path is refused (401), so the token never sits 
 | `/api/snapshot` | `{next, dropped, max, records, source?}`: the tape rows the page renders (each run's verifier report, then its records once it verifies), `next` the index to stream from, `dropped` how many rows left the live view and `max` how many it holds; `source` is `bundle` when the viewer shows a v1 bundle |
 | `/api/verify` | `{records, ok, problems, head, stopped}`: how many records are shown from runs that verified, each run that failed or could not be checked with why (the header's chain badge), and `stopped`, why the viewer stopped checking runs if it did (the page then says STOPPED, not LIVE) |
 | `/api/stream?from=N` | `text/event-stream`: one `data:` line per record from index `N` on, as they are recorded |
+| `/api/rows?tenant=T&run=R` | `{rows}`: one run's rows from its bundle as verified (exported from the store, verified, then translated), for a run whose records left the live view (the page asks for it when you select such a run); checked again only once the run's own records grow, refused (404) once the viewer's own re-check fails the run, and answered 503 with `Retry-After` while two other runs are being checked (only a check reads the store; a run the viewer hasn't verified yet is 404); an OIDC session reads its tenant's runs only |
 | `/api/why/workspace`, `/api/why/runs/<id>` | the why logs, with `--why` ([below](#why)) |
 
 The run pages and their API (`/runs`, `/api/runs`, `/api/run`, `/api/bundle`) are the central viewer's, served only
@@ -284,11 +349,11 @@ that citation joins the two.
   observed path through agents, model calls and messages, from each of the 20 nearest untrusted inputs), **candidate causes** with their
   status (primary cause, contributing, confirmed, joint, inconclusive, no effect seen, ruled out, not tested), effect,
   95% interval and with → without rates, and **FIND THE CAUSE** / **RUN TEST**.
-- **Views** (header buttons; the run list and tape stay): **RUNS**, **OVERVIEW**, **TIMELINE** and **WHY DID IT HAPPEN?**
-  (as below), **GRAPH**, the run's data flow (observed edges; tested causes
+- **Views** (a run's page, keys `1` to `7`; the tape's **WHY LOG EVENTS**; the **INFLUENCE** page): **OVERVIEW**,
+  **WHY** and the why log's **TIMELINE** (as below), **GRAPH**, the run's data flow (observed edges; tested causes
   in red; inferred links and ruled-out tests hidden until ticked; click a node for what it came from and led to),
   **AGENTS** (the channels used, the influence matrix, the critical path), **INFLUENCE** (across runs: sources ×
-  tools, with tested effects). **DESK** returns to the panels.
+  tools, with tested effects). **DESK** shows every panel at once.
 - **Alerts**: the why alerts (a sensitive call using a value only untrusted content supplied, a call downstream of
   untrusted input, evidence alerts) join the alert panel labelled `WHY`; signed records' alerts are labelled `SIGNED`.
 
@@ -342,8 +407,8 @@ search, a run's page or a bundle download, even with B's run id. Its only write 
 | Path | Answers |
 |---|---|
 | `/api/runs?run&agent&tenant&since&until&verdict&gaps&denies&approvals&limit&after` | `{runs, next}`: at most `limit` (50) runs, each with its log, tenant, agent, first and last event time, record count, gaps, denies, approvals and verdict; `next` is the `after` of the next page. `since`/`until` are RFC 3339 UTC times; `verdict` is `verified`, `failed` or `pending`; `gaps=1`, `denies=1` and `approvals=1` keep runs that have one; `tenant` narrows an operator-admin's list. One search query per log per page, plus a reader of each log with matching runs (it reads that log's index). |
-| `/api/run?log&tenant&run&from` | the run's verdict with verify.v2's full report and, only when it verified, 500 of its records from the `from`th, with `next` |
-| `/api/bundle?log&tenant&run` | the run's `.tkb` bundle |
+| `/api/run?log&tenant&run&from` | the run's verdict with verify.v2's full report and, only when it verified, 500 of its records from the `from`th, with `next`; each request checks the run again, two at once at most: past that it is answered 503 with `Retry-After` |
+| `/api/bundle?log&tenant&run` | the run's `.tkb` bundle; it shares `/api/run`'s limit, two at once |
 
 A run's verdict is what `tracekit verify` gives the bundle the viewer exports from the store; a run whose last record no
 checkpoint covers yet is `pending`, and a run that fails shows its failure report and none of its records. Every verdict

@@ -1,1 +1,1 @@
-Generated from [docs/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/docs) at v1.4.2. Edit the docs in the repository, not here.
+Generated from [docs/](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/docs) at 248296e59b2c644179b6c53887b12a59e1ca5f31. Edit the docs in the repository, not here.

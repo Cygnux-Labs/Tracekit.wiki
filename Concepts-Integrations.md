@@ -67,7 +67,7 @@ in a server, see the [quickstarts](Quickstart).
 | OpenTelemetry | Spans imported as tier T3 evidence (receipt only); runs exported as spans carrying record hashes | Experimental |
 
 Pydantic AI, Google ADK, Strands Agents, LlamaIndex, Haystack and Microsoft Agent Framework share one gate,
-[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
+[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
 minutes), consume, record the outcome, and refuse the call when Tracekit itself fails. A fix to how calls are decided
 lands in all six. Each is tested against the real library but not yet run through the shared contract suite.
 
@@ -77,7 +77,8 @@ Other agents: the SDK's run handle ([custom agent](Quickstarts-Custom)).
 ## Coding agents
 
 `tracekit init --dev --v2` wires Claude Code's hooks to a dev signer; add `--agent codex`, `--agent cursor` or
-`--agent gemini` for the others (experimental). In system mode, `sudo tracekit init --v2 --user AGENT` does the same
+`--agent gemini` for the others (experimental). In system mode, `tracekit init --v2 --user AGENT` run as root
+([laptop system mode](Deploy#laptop-system-mode)) does the same
 against the system signer. The Claude Code plugin (experimental) runs the same v2 hook; use it or `init`'s hooks, not
 both, or each call is decided twice.
 
@@ -138,8 +139,8 @@ Running two open-source agents through Tracekit ([case study](Case-Study-OSS-Age
 ## Reference
 
 [Quickstarts](Quickstart) · [coding agents](Coding-Agents) · [OpenTelemetry](OpenTelemetry) ·
-[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.4.2/tracekit/integrations) ·
-autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/tracekit/autowire.py)
+[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/integrations) ·
+autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/tracekit/autowire.py)
 
 ---
 

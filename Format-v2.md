@@ -331,7 +331,12 @@ is used today; the others are reserved:
 {"t":"tracekit.cert.v2"}
 {"t":"tracekit.retire.v2"}
 {"t":"tracekit.export.v2"}
+{"t":"pcm.message.v0"}
+{"t":"pcm.grant.v0"}
 ```
+
+`pcm` and `pcm-grant` are PCM 0.1 (proof-carrying messages) messages and grants, experimental, signed by the log key.
+Their tags are PCM's own, not `tracekit.*`, because PCM is an open protocol that other implementations sign too.
 
 Worked example: the first record of `tests/vectors/sig_v2.jsonl` (`record-signer-epoch`) has the signature message
 
@@ -550,8 +555,9 @@ reports it `UNVERIFIABLE (needs tracekit >= 1.4.0)`.
 `verifier_min_version` is the newest version in the version table (`VERSIONS` in `tracekit/bundle_v2.py`) whose
 critical entries a bundled record uses, else `1.0.0`, and at least 1.4.0 when a record has an `ext` field or is of type
 `ext`. `verifier_version` (from 1.4.0; advisory, like the whole manifest) is the newest version whose entries, ext names
-among them, the records use: the version that checks everything in the bundle. `tracekit export --v2` prints both, and
-which records raised `verifier_min_version` (`raised_by`). A row is frozen once its version's first release candidate
+among them, the records use: the oldest verifier that checks everything in the bundle, not the version that exported it.
+`tracekit export --v2` prints both, `verifier_version` as `verifier_min_version_full`, and which records raised
+`verifier_min_version` (`raised_by`). A row is frozen once its version's first release candidate
 ships (`test_shipped_rows_are_frozen`): an addition after that goes in a new row. Each version lists what it added:
 record types, data fields per record type, and enum values per (record type, field), gap and tamper `kind`s among
 them, all critical; from 1.4.0 the bundle layouts it reads, critical too (`layout`; `raised_by` names them); and from
@@ -746,7 +752,7 @@ signed findings (`reviews`, and the `Findings:` line) and live constraints (`con
 takes no monitor reports, revocations or v1 ledger. Both verifiers implement the non-critical slot and the upgrade
 lines alike (§9, §11); the browser page reports exactly what the TypeScript CLI does. For evidence, check the page you
 open against the release first: `gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`
-([releasing](https://github.com/Cygnux-Labs/Tracekit/blob/v1.4.2/docs/RELEASING.md#verifying-a-release)).
+([releasing](https://github.com/Cygnux-Labs/Tracekit/blob/248296e59b2c644179b6c53887b12a59e1ca5f31/docs/RELEASING.md#verifying-a-release)).
 
 **Agreement.** `tests/test_ts_verifier.py` builds bundles with the real signer (honest runs: dev, witnessed, with a
 gap, with an approval, a run-set; and mutated copies: edited, dropped and reordered records, swapped signatures, a
