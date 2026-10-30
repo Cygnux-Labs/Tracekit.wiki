@@ -138,8 +138,9 @@
 - [Evaluation](Evaluation)
 - [Case study: Tracekit on two open-source agents](Case-Study-OSS-Agents)
 
-**Demos**
+**Use cases and demos**
 
+- [Use cases](Use-Cases)
 - [Demos](Demos)
 - [Agent approvers within bounds](Demos-Agent-Approvers)
 - [A production bucket](Demos-Cloud-Storage)

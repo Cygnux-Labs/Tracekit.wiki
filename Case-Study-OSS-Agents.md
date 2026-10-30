@@ -104,7 +104,7 @@ npx --package ./cygnuxlabs-tracekit-<version>.tgz tracekit verify run.tkb --trus
 
 ## Try it offline
 
-The [custom agent example](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/examples/v2/custom/README.md) runs the same gate with a scripted model: no API key, no
+The [custom agent example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/examples/v2/custom/README.md) runs the same gate with a scripted model: no API key, no
 network.
 
 ```sh

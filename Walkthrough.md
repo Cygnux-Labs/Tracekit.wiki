@@ -2,7 +2,7 @@
 
 Everything on this page was recorded on a clean install of 1.2.0 (macOS, Python 3.9 and 3.11), with no API key: the
 commands are real, the output is real (paths shortened to `~/demo`), and the screenshots are the viewer as it ran.
-The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/d8e51413ecbfd67f735a25b26a46027d804d011f/docs/walkthrough/terminal).
+The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.1/docs/walkthrough/terminal).
 
 ![Clicking through the viewer: the run graph, a node, WHY DID IT HAPPEN? and FIND THE CAUSE](images/walkthrough/walkthrough.gif)
 
@@ -110,7 +110,7 @@ run 72f1ea6c… (claude-code)
 Integrity: VERIFIED.
 $ tracekit doctor
 ok    v2 hooks in ~/.claude/settings.json  (D-HOOKS-PRESENT)
-ok    PreToolUse timeout 600 s, approval wait 540 s  (D-HOOKS-TIMEOUT)
+ok    PreToolUse timeout 600 s; the hook answers within 540 s (a held call waits up to about 480 s, only with TRACEKIT_APPROVAL_WAIT set)  (D-HOOKS-TIMEOUT)
 ok    every class fails closed  (D-FAIL-MODES)
 $ tracekit uninstall
 Tracekit v2 hooks removed from ~/.claude/settings.json

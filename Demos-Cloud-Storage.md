@@ -21,5 +21,5 @@ person approves would show the approval, then its result.
 rules hold the action itself, however the model describes it. A version purge can't be undone, so it waits for a
 person on every pack; uploads wait on the dev pack, where a coding agent rarely writes to a bucket.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/docs/demos/cloud-storage/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/examples/v2/demos/cloud_storage.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/docs/demos/cloud-storage/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/examples/v2/demos/cloud_storage.py) ·
 [packs](Policy#packs-shipped) · [limits](Limits)

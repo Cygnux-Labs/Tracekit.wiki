@@ -7,6 +7,7 @@ Each run exports as one `.tkb` bundle that anyone can verify offline, against ke
 
 ## Start here
 
+- [Use cases](Use-Cases): the problems teams bring to Tracekit, and how to see each one
 - [Quickstart: the v2 signer](Quickstart): a signed, verified run in a few minutes
 - [Coding agents other than Claude Code](Coding-Agents): Codex, Cursor and Gemini CLI; Claude Code is in the quickstart
 - [How Tracekit works](How-Tracekit-Works): the design, one concept per page, in reading order

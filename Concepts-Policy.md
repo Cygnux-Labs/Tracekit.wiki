@@ -178,7 +178,7 @@ recorded, and the record can't be hidden.
 
 ## Reference
 
-[Policy reference](Policy) · the engine and packs: [`tracekit/policy2/`](https://github.com/Cygnux-Labs/Tracekit/tree/d8e51413ecbfd67f735a25b26a46027d804d011f/tracekit/policy2)
+[Policy reference](Policy) · the engine and packs: [`tracekit/policy2/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.1/tracekit/policy2)
 
 ---
 

@@ -24,7 +24,7 @@ rather than preventing it ([overview](Concepts-Overview#what-a-verified-run-prov
 
 ## Invariants
 
-The code keeps these rules, each mapped to tests ([tests/INVARIANTS.md](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/tests/INVARIANTS.md)):
+The code keeps these rules, each mapped to tests ([tests/INVARIANTS.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/tests/INVARIANTS.md)):
 
 - The agent can't reach the signer's store, keys, witnesses, code, config or policy (except in dev mode, which says so).
 - The agent never holds a signing key or a chain head, and never assigns sequence numbers.
@@ -45,7 +45,7 @@ detect a dishonest signer after the fact. Preventing one would need attested har
 **What if the operator is malicious?** Whoever holds the log key can rewrite or fork the log; records after the last
 cosigned checkpoint are unproven. Detection needs an independent witness and a monitor, plus run-sets to show which runs
 exist. Without them, an operator rewriting its own log is expected behaviour, not a vulnerability
-([SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/SECURITY.md)).
+([SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/SECURITY.md)).
 
 **Can the agent forge events?** With its run token, it can report well-formed calls that never happened, and the signer
 can't tell them from real ones. Only a record kept outside the agent's process catches them (`reconcile.fabricated` from
@@ -116,7 +116,7 @@ Every known limit, with what to do about it: [limits](Limits).
 ## Reference
 
 [Threat model (laptop)](Threat-Model-Laptop) · [threat model (server)](Threat-Model-Server) ·
-[security checklist](Security-Checklist) · [SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/d8e51413ecbfd67f735a25b26a46027d804d011f/SECURITY.md) · [evaluation](Evaluation)
+[security checklist](Security-Checklist) · [SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.1/SECURITY.md) · [evaluation](Evaluation)
 
 ---
 
