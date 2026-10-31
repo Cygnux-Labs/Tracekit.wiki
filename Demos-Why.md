@@ -24,5 +24,5 @@ without the vendor inputs finds the decision the instruction entered at. The why
 Replaying without each one turns "the vendor note was in the context" into "without the vendor note the email doesn't
 go out", with an interval, so the fix goes to the input that did it.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/docs/demos/why/transcript.txt) · [the demo system](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/tracekit/why/demo.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/main/docs/demos/why/transcript.txt) · [the demo system](https://github.com/Cygnux-Labs/Tracekit/blob/main/tracekit/why/demo.py) ·
 [tracekit why](Tracekit-Why) · [how causality is tested](Tracekit-Why#how-causality-is-tested)

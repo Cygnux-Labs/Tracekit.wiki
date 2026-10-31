@@ -2,7 +2,7 @@
 
 > **Experimental:** this works and is tested, but may change and gets less hardening than the [stable core](Support).
 
-`tracekitAI` (`@cygnuxlabs/tracekit/v2/vercel-ai`, in the [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/sdk/typescript/README.md)) gates the
+`tracekitAI` (`@cygnuxlabs/tracekit/v2/vercel-ai`, in the [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/main/sdk/typescript/README.md)) gates the
 tool calls of a Vercel AI SDK v7 app: before each tool runs, the Tracekit signer decides it (an `ask` waits for a
 person), and the call is recorded after it runs. Its middleware records each model response. It works with
 `generateText`, `streamText` and `ToolLoopAgent`.
@@ -20,7 +20,7 @@ macOS, Linux x64 and arm64 with glibc, Windows x64), which bundles a Python, so 
 Intel Mac or Alpine there is none: `pip install tracekit-ai`.
 
 Tested by the TypeScript adapter contract against the real signer, and in CI by
-[`examples/v2_vercel_ai.mjs`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/sdk/typescript/examples/v2_vercel_ai.mjs) against `ai` 7 with a mock model (no API
+[`examples/v2_vercel_ai.mjs`](https://github.com/Cygnux-Labs/Tracekit/blob/main/sdk/typescript/examples/v2_vercel_ai.mjs) against `ai` 7 with a mock model (no API
 key).
 
 ## Setup
@@ -49,7 +49,7 @@ the run, pins the dev signer's key and verifies it.
 
 A server registers a run per conversation and makes it current around each request with
 `withRun(run, () => generateText(...))`; exit handling and the LLM gateway are in the
-[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/sdk/typescript/README.md#v2-framework-adapters).
+[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/main/sdk/typescript/README.md#v2-framework-adapters).
 
 ## What it does
 

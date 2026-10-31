@@ -120,8 +120,8 @@ and `key:` or `witness:`); an unanchored bundle fails the step unless `require-a
 ## Reference
 
 [Reading a verify report](Verdicts) · [auditor guide](Auditor-Guide) · the verifier:
-[`tracekit/verify/v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.2/tracekit/verify/v2.py) · the TypeScript verifier:
-[`sdk/typescript/src/verify/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.2/sdk/typescript/src/verify)
+[`tracekit/verify/v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/main/tracekit/verify/v2.py) · the TypeScript verifier:
+[`sdk/typescript/src/verify/`](https://github.com/Cygnux-Labs/Tracekit/tree/main/sdk/typescript/src/verify)
 
 ---
 

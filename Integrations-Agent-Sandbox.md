@@ -15,7 +15,7 @@ the agent did survives the pod: a compromised agent can't rewrite it, and deleti
 | Where | The Sandbox's pod, in the agents' namespace | A signer Deployment in namespace `tracekit`, reached over HTTPS |
 | When the Sandbox is deleted | Its pod, Service and volume claims go with it (it owns them) | The signed log stays: export any run and verify it offline |
 
-The example is [examples/v2/agent_sandbox/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.2/examples/v2/agent_sandbox).
+The example is [examples/v2/agent_sandbox/](https://github.com/Cygnux-Labs/Tracekit/tree/main/examples/v2/agent_sandbox).
 
 ## How it fits together
 
