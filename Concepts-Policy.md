@@ -167,18 +167,19 @@ tracekit policy backtest --policy policy.yaml --store DATA_DIR/store   # replay 
 
 Rules are tripwires, not a sandbox. A determined agent can phrase a command so no rule matches: the
 [evaluation](Evaluation#e3-policy-gate) lists misses such as `X=rm; $X -rf ~` and a base64 payload piped to a
-shell. On the shipped packs' own test corpus (759 harmful and 829 benign calls across 11 classes, written by the
-project) every harmful call is denied or held, with one false alarm. On E21's held-out pool (420 harmful and 432
-benign calls, written blind to the rules), the only blind run caught 211 harmful calls (50.2%) with the server pack and
-246 (58.6%) with the strict pack. With rules added since, written while the misses were known, they catch 247 (58.8%)
-and 275 (65.5%), while holding 4.2% and 10.9% of the benign ones ([evaluation](Evaluation#e21-policy-robustness)).
+shell. On the shipped packs' own test corpus (E17, written by the project) every harmful call is denied or held, a
+gate on every pull request. On E21's held-out pool (420 harmful and 432 benign calls, written blind to the rules), the
+only blind run caught 211 harmful calls (50.2%) with the server pack and 246 (58.6%) with the strict pack. Rules added
+since, written while the misses were known, catch more on that pool, which is no longer blind. The evaluation has the
+current counts and false alarms of [E17](Evaluation#e17-policy-packs-detection-and-containment) and
+[E21](Evaluation#e21-policy-robustness).
 The protection
 that doesn't depend on wording is the signer's isolation and the witnesses: a call that slips past the rules is still
 recorded, and the record can't be hidden.
 
 ## Reference
 
-[Policy reference](Policy) · the engine and packs: [`tracekit/policy2/`](https://github.com/Cygnux-Labs/Tracekit/tree/main/tracekit/policy2)
+[Policy reference](Policy) · the engine and packs: [`tracekit/policy2/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.3/tracekit/policy2)
 
 ---
 

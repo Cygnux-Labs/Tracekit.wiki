@@ -76,6 +76,7 @@
 - [Approvals](Approvals)
 - [PCM 0.1: proof-carrying messages](Proof-Carrying-Messages)
 - [Findings](Findings)
+- [tracekit audit](Audit)
 - [Reading the model's reasoning](Reasoning)
 - [Incidents and containment](Incidents)
 - [Webhooks](Webhooks)
@@ -137,6 +138,7 @@
 
 - [Evaluation](Evaluation)
 - [Case study: Tracekit on two open-source agents](Case-Study-OSS-Agents)
+- [Field reports](Field-Reports)
 
 **Use cases and demos**
 

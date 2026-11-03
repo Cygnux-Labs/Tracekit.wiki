@@ -39,7 +39,7 @@ well as a `RunHandle`. Then `tracekit last` exports and verifies the run.
 
 Every agent needs the hook, a sub-agent included: the outer agent's hook decides the call to an `AgentTool`, and only
 the sub-agent's own hooks decide the calls the sub-agent makes (give it the same `tk`). A runnable offline example (a
-`MockChatGenerator`, no API key): [`examples/v2/haystack`](https://github.com/Cygnux-Labs/Tracekit/blob/main/examples/v2/haystack/README.md).
+`MockChatGenerator`, no API key): [`examples/v2/haystack`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/haystack/README.md).
 
 ## What it does
 

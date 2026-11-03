@@ -124,8 +124,8 @@ pool v3 a live constraint held 67-92% of the edits made after a "don't touch X"
 
 [Provenance](Policy#provenance-untrusted-and-from-untrusted) · [tracekit why](Tracekit-Why) ·
 [why architecture](Tracekit-Why-Architecture) · [findings](Findings) · code:
-[`tracekit/provenance.py`](https://github.com/Cygnux-Labs/Tracekit/blob/main/tracekit/provenance.py), [`tracekit/why/`](https://github.com/Cygnux-Labs/Tracekit/tree/main/tracekit/why),
-[`tracekit/findings_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/main/tracekit/findings_v2.py)
+[`tracekit/provenance.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/tracekit/provenance.py), [`tracekit/why/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.3/tracekit/why),
+[`tracekit/findings_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/tracekit/findings_v2.py)
 
 ---
 

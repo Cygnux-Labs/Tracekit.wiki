@@ -2,9 +2,9 @@
 
 ![Tracekit in a terminal: guardrails, a prompt injection held, a tampered bundle failing verification, and tracekit why](images/demos/highlights.gif)
 
-The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/main/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
+The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
 terminal and `tracekit verify` on each bundle; the GIF above is an 85 s highlights reel. Both are recorded with
-[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/main/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/main/docs/demos/highlights.tape):
+[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/highlights.tape):
 `vhs docs/demos/tour.tape` from the repo root.
 
 Recorded runs of Tracekit's main use cases, offline: mock models, scripted approvals, and every "outside" host on

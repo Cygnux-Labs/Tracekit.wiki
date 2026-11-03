@@ -38,7 +38,7 @@ Build it yourself as above: `tracekit.instrument()` does not add it to agents. A
 The middleware can go on the agent (`Agent(middleware=[...])`), on one run (`agent.run(..., middleware=[...])`) or on
 the chat client (`OpenAIChatClient(middleware=[...])`), where it gates every agent that uses that client. Put it in one
 of these places, not two: each `Tracekit` decides the call. A runnable offline example (a scripted chat client, no API
-key): [`examples/v2/agent_framework`](https://github.com/Cygnux-Labs/Tracekit/blob/main/examples/v2/agent_framework/README.md).
+key): [`examples/v2/agent_framework`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/agent_framework/README.md).
 
 ## What it does
 

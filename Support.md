@@ -30,6 +30,7 @@ experimental.
 | `tracekit why`: investigation, replay, signed findings | [why](Tracekit-Why) |
 | `tracekit graph`: graph and report built from v2 bundles | [graph](Graph) |
 | `tracekit report`: a week of a signer's store on one page, as text or JSON | [viewer](Viewer#weekly-report) |
+| `tracekit audit`: Claude Code transcripts replayed through the policy, read-only and not a record | [audit](Audit) |
 | Detection and containment: sequences and limits, holds, quarantine, suspensions, incidents, the webhook outbox | [incidents](Incidents), [webhooks](Webhooks) |
 | Argument provenance (`untrusted`, `from_untrusted`) | [policy](Policy#provenance-untrusted-and-from-untrusted) |
 | Readable reasoning: what the model said, recorded by the transcript tailer, the coding-agent hooks, the framework integrations and the LLM gateway | [reasoning](Reasoning) |
@@ -53,7 +54,7 @@ experimental.
 | The signer outside a Kubernetes agent-sandbox `Sandbox` (tested end to end on a kind cluster with agent-sandbox v1.0.7; not with a gVisor or Kata RuntimeClass) | [agent-sandbox](Integrations-Agent-Sandbox) |
 | System mode on macOS (`--experimental-macos`) | [platforms](Portability) |
 | Harness binding and the transcript tailer | [quickstart](Quickstart#system-mode-linux-macos-experimental) |
-| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/main/plugin/README.md) |
+| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/plugin/README.md) |
 | The sandbox-runtime decider (`tracekit srt-decider`; tested against a stand-in that speaks srt-proxy's decider protocol, not a released srt-proxy) | [sandbox-runtime](Integrations-Sandbox-Runtime) |
 | Codex CLI, Cursor, Gemini CLI and OpenCode 1.x hooks (checked against recorded hook payloads, OpenCode's written in its documented shape, not the live tools) | [coding agents](Coding-Agents) |
 | goose, Qwen Code, Factory Droid, Antigravity CLI and Crush hooks (written to each harness's published hook documentation and tested against payloads in that shape, not the live tools) | [coding agents](Coding-Agents) |
@@ -69,6 +70,6 @@ experimental.
 | The import of OpenShell's OCSF events into each sandbox's run (tested with log batches built as OpenShell's exporter writes them, not a live OpenShell) | [OpenShell](Integrations-OpenShell#openshells-ocsf-events) |
 | The LiteLLM guardrail for LiteLLM's MCP gateway (tested against LiteLLM's guardrail interface as its source defines it, not a running proxy) | [LiteLLM](Integrations-LiteLLM) |
 | Docker's MCP Gateway as an upstream of the MCP gateway (tested against a stand-in for `docker mcp gateway run`, not Docker's gateway itself) | [Docker MCP Gateway](Integrations-Docker-MCP-Gateway) |
-| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/main/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
-| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/main/contrib) |
+| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
+| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.5.3/contrib) |
 | The v1 signer path: `tracekitd`, `tracekit init` without `--v2`, `tracekit observe`, v1 adapters. Verifying v1 bundles stays stable. | [coding agents](Coding-Agents), [signing](Signing) |

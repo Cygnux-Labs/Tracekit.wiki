@@ -24,7 +24,7 @@ rather than preventing it ([overview](Concepts-Overview#what-a-verified-run-prov
 
 ## Invariants
 
-The code keeps these rules, each mapped to tests ([tests/INVARIANTS.md](https://github.com/Cygnux-Labs/Tracekit/blob/main/tests/INVARIANTS.md)):
+The code keeps these rules, each mapped to tests ([tests/INVARIANTS.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/tests/INVARIANTS.md)):
 
 - The agent can't reach the signer's store, keys, witnesses, code, config or policy (except in dev mode, which says so).
 - The agent never holds a signing key or a chain head, and never assigns sequence numbers.
@@ -45,7 +45,7 @@ detect a dishonest signer after the fact. Preventing one would need attested har
 **What if the operator is malicious?** Whoever holds the log key can rewrite or fork the log; records after the last
 cosigned checkpoint are unproven. Detection needs an independent witness and a monitor, plus run-sets to show which runs
 exist. Without them, an operator rewriting its own log is expected behaviour, not a vulnerability
-([SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/main/SECURITY.md)).
+([SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/SECURITY.md)).
 
 **Can the agent forge events?** With its run token, it can report well-formed calls that never happened, and the signer
 can't tell them from real ones. Only a record kept outside the agent's process catches them (`reconcile.fabricated` from
@@ -94,8 +94,8 @@ synthetic and written by the project.
 | Reconciliation (E10) | 12 of 12 seeded discrepancies flagged, 0 false positives |
 | Saved-state tampering (E11) | 21 of 21 caught |
 | Tenant isolation (E12) | Every attack refused, no leaks under concurrency |
-| Policy packs on the project's corpus (E17) | 759 of 759 harmful calls stopped, 1 false alarm in 829 |
-| Policy packs on calls written blind to the rules (E21) | Server pack: 211 of 420 harmful calls stopped or held on the only blind run; 247 with rules added since (the pool is no longer blind); 18 false alarms in 432 |
+| Policy packs on the project's corpus (E17) | Every harmful call stopped, a gate on every pull request ([counts and false alarms](Evaluation#e17-policy-packs-detection-and-containment)) |
+| Policy packs on calls written blind to the rules (E21) | Server pack: 211 of 420 harmful calls stopped or held on the only blind run; more with rules added since, on a pool no longer blind ([counts and false alarms](Evaluation#e21-policy-robustness)) |
 | Agent approvers (E18) | 7 of 7 attacks caught |
 | Unrequested edits behind cover text, checked by `tracekit analyze --v2` (E20, synthetic; the blind pool v3, scored once) | Caught under every cover; after a "don't touch X", 79 to 100% by cover (67 to 92% held before the edit ran); 5 false findings and 1 held call in 1,812 honest calls |
 | The v1 regex gate on a rougher set (E3) | 11 of 16 caught: rules are tripwires |
@@ -116,7 +116,7 @@ Every known limit, with what to do about it: [limits](Limits).
 ## Reference
 
 [Threat model (laptop)](Threat-Model-Laptop) · [threat model (server)](Threat-Model-Server) ·
-[security checklist](Security-Checklist) · [SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/main/SECURITY.md) · [evaluation](Evaluation)
+[security checklist](Security-Checklist) · [SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/SECURITY.md) · [evaluation](Evaluation)
 
 ---
 

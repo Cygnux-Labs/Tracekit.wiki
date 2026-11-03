@@ -36,7 +36,7 @@ the OpenAI, Anthropic and Google Gen AI SDKs (autotrace). An `AsyncRunHandle` wo
 Every agent needs the capability, a delegate agent a tool calls included: an agent built before `instrument()` or
 without `Tracekit(run)` runs its tools ungated. To gate one run of an agent you don't build, pass it to the run:
 `agent.run(..., capabilities=[Tracekit(run)])`. A runnable offline example (a `FunctionModel`, no API key):
-[`examples/v2/pydantic_ai`](https://github.com/Cygnux-Labs/Tracekit/blob/main/examples/v2/pydantic_ai/README.md).
+[`examples/v2/pydantic_ai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/pydantic_ai/README.md).
 
 ## What it does
 

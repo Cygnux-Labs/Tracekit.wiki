@@ -12,7 +12,8 @@ outcome.
 pip install tracekit-ai "crewai>=1.15.27,<1.16"
 ```
 
-Tested in CI against a stand-in for CrewAI's tool hooks, not the real library. The
+Tested in CI against a stand-in for CrewAI's tool hooks. [`examples/v2/crewai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/crewai/README.md)
+runs against CrewAI itself, in CI too (its own job installs CrewAI 1.15.x). The
 [case study](Case-Study-OSS-Agents) ran CrewAI 1.15.27 with hand-written hook glue, not this module.
 
 ## Setup
@@ -31,6 +32,8 @@ register_before_tool_call_hook(before)
 register_after_tool_call_hook(after)
 ```
 
+A runnable offline example (a scripted model, no API key): [`examples/v2/crewai/`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/crewai/README.md).
+
 ## What it does
 
 - **Blocks by return value.** CrewAI runs a tool when a before hook raises, so the before hook never raises: it returns
@@ -44,6 +47,10 @@ register_after_tool_call_hook(after)
   for a tool the policy lists as untrusted (provenance).
 - **Waits for people.** An `ask` waits up to 5 minutes (the signer's cap for one wait) before the call; then it is
   blocked with the approval's state.
+- **Checks a renamed tool as the one your policy lists.** CrewAI hands its hooks a rewritten name (`bash` for a tool
+  declared `Bash`, `multi_edit` for `MultiEdit`); the signer also decides it as the tool `tools:` lists with that
+  spelling and records the name CrewAI sent ([policy](Policy#classes-and-fields)). A rule whose `tool:` names a
+  tool `tools:` doesn't list needs CrewAI's spelling ([limits](Limits#policy)).
 
 ## What the model said
 
