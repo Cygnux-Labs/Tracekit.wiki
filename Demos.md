@@ -2,15 +2,15 @@
 
 ![Tracekit in a terminal: guardrails, a prompt injection held, a tampered bundle failing verification, and tracekit why](images/demos/highlights.gif)
 
-The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
+The full tour as a video: [tracekit-tour.mp4](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/docs/demos/tracekit-tour.mp4) (3 min 44 s), each demo below running in a
 terminal and `tracekit verify` on each bundle; the GIF above is an 85 s highlights reel. Both are recorded with
-[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/highlights.tape):
+[VHS](https://github.com/charmbracelet/vhs) from [tour.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/docs/demos/tour.tape) and [highlights.tape](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/docs/demos/highlights.tape):
 `vhs docs/demos/tour.tape` from the repo root.
 
 Recorded runs of Tracekit's main use cases, offline: mock models, scripted approvals, and every "outside" host on
 this machine. Each folder holds what the scenario is (`README.md`), the terminal session (`transcript.txt`), the run's
-bundle (`run.tkb`), the trust config that pins its signer's key (`trust.json`) and the `tracekit verify` report
-(`verify.txt`); the why demo has only the first two (its log is hash-chained, not signed).
+bundle (`run.tkb`), the trust config that pins its signer's key (`trust.json`) and the `tracekit verify --detail`
+report (`verify.txt`); the why demo has only the first two (its log is hash-chained, not signed).
 
 In story order: what the agent did, how it is controlled, the proof, and why it happened.
 

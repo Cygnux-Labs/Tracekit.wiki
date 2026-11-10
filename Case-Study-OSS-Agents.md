@@ -90,7 +90,7 @@ Export a run and verify it with a trust config built from sources you trust, not
 ```sh
 tracekit export --v2 --config signer.yaml --run RUN_ID -o run.tkb
 tracekit signer trust --config signer.yaml -o trust.json
-tracekit verify run.tkb --trust trust.json
+tracekit verify run.tkb --trust trust.json --detail
 npx --package ./cygnuxlabs-tracekit-<version>.tgz tracekit verify run.tkb --trust trust.json   # the TypeScript verifier must agree
 ```
 
@@ -104,7 +104,7 @@ npx --package ./cygnuxlabs-tracekit-<version>.tgz tracekit verify run.tkb --trus
 
 ## Try it offline
 
-The [custom agent example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/custom/README.md) runs the same gate with a scripted model: no API key, no
+The [custom agent example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/custom/README.md) runs the same gate with a scripted model: no API key, no
 network.
 
 ```sh

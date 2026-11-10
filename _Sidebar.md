@@ -5,6 +5,7 @@
 - [Quickstart: the v2 signer](Quickstart)
 - [Quickstarts](Quickstarts)
 - [Quickstart: Claude Agent SDK](Quickstarts-Claude-Agent-SDK)
+- [Quickstart: Claude Code](Quickstarts-Claude-Code)
 - [Quickstart: a custom agent](Quickstarts-Custom)
 - [Quickstart: LangChain and LangGraph](Quickstarts-LangChain)
 - [Quickstart: MCP client](Quickstarts-MCP)
@@ -74,6 +75,7 @@
 
 - [Policy reference](Policy)
 - [Approvals](Approvals)
+- [Intent grants: approve costly payments once, with limits](Intent-Grants)
 - [PCM 0.1: proof-carrying messages](Proof-Carrying-Messages)
 - [Findings](Findings)
 - [tracekit audit](Audit)
@@ -104,6 +106,7 @@
 - [tracekit why: causal investigation and replay](Tracekit-Why)
 - [Migrating](Migration)
 - [Platforms](Portability)
+- [Deploy the public witness](Public-Witness)
 
 **Verify the evidence**
 
@@ -123,6 +126,7 @@
 - [HTTP security checklist](Security-Checklist)
 - [Threat-model review packet](Review-Packet)
 - [Privacy](Privacy)
+- [What the public witness sees](Public-Witness-Privacy)
 - [Known limits and trade-offs](Limits)
 - [What's stable](Support)
 

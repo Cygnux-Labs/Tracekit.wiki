@@ -43,7 +43,7 @@ above, not once for the whole process; a server builds it per conversation, in t
 `tracekit.instrument()` doesn't wire LlamaIndex, and in an app that uses only LlamaIndex it returns None, so there is no
 process run to share: open the run with `Client().run(...)`. An `AsyncRunHandle` works as well as a `RunHandle`. Then
 `tracekit last` exports and verifies the run. A runnable offline example (a scripted mock model from `llama_index.core`,
-no API key): [`examples/v2/llama_index`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/llama_index/README.md).
+no API key): [`examples/v2/llama_index`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/llama_index/README.md).
 
 ## What it does
 

@@ -13,10 +13,10 @@ tracekit verify run.tkb --trust trust.json
 
 **What the record shows.** Each `approval.request` carries `agent: {eligible, reason}`. The reviewer's `approval` has
 `approver_kind: agent`, its unattested `asserted` model and the budget it `spent`; the people's carry `person: alice`.
-The re-ask is a signed `capture.gap{reask_after_reject}`, a warning in [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/agent-approvers/verify.txt).
+The re-ask is a signed `capture.gap{reask_after_reject}`, a warning in [verify.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/docs/demos/agent-approvers/verify.txt).
 
 **Why it matters.** A reviewer's judgment is model output an attacker can steer; the signer bounds what it may answer,
 and a person's "no" can't be shopped around to it. Recording this demo found that a person's reject did not stick on
 a re-ask; the signer now holds it as a veto ([anti-shopping](Approvals#agent-approvers)).
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/docs/demos/agent-approvers/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/demos/agent_approvers.py)
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/docs/demos/agent-approvers/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/demos/agent_approvers.py)

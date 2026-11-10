@@ -12,7 +12,7 @@ outcome.
 pip install tracekit-ai "crewai>=1.15.27,<1.16"
 ```
 
-Tested in CI against a stand-in for CrewAI's tool hooks. [`examples/v2/crewai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/crewai/README.md)
+Tested in CI against a stand-in for CrewAI's tool hooks. [`examples/v2/crewai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/crewai/README.md)
 runs against CrewAI itself, in CI too (its own job installs CrewAI 1.15.x). The
 [case study](Case-Study-OSS-Agents) ran CrewAI 1.15.27 with hand-written hook glue, not this module.
 
@@ -32,7 +32,7 @@ register_before_tool_call_hook(before)
 register_after_tool_call_hook(after)
 ```
 
-A runnable offline example (a scripted model, no API key): [`examples/v2/crewai/`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/examples/v2/crewai/README.md).
+A runnable offline example (a scripted model, no API key): [`examples/v2/crewai/`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/crewai/README.md).
 
 ## What it does
 

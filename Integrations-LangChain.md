@@ -1,6 +1,6 @@
 # LangChain v1 (signer RPC)
 
-> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.5.3/tests/adapter_contract.py) against the pinned library on every push to main
+> **Stable:** tested with [`tests/adapter_contract.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tests/adapter_contract.py) against the pinned library on every push to main
 > and every pull request ([what's stable](Support)).
 
 `tracekit.integrations.langchain.TracekitMiddleware` is a LangChain v1 `AgentMiddleware`. Before each tool call it

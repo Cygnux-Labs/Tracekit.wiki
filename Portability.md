@@ -38,7 +38,7 @@ Things to check on first use, because they depend on the machine:
 
 - The Python interpreter and the `tracekit` package must be readable by `_tracekit`. A Python under your home
   directory is not, and the daemon will fail to start; look at `/var/lib/tracekit/tracekitd.log`.
-- `tracekit status` should show `signer_isolation: separate-user` and the ledger owned by `_tracekit`.
+- `tracekit status --json` should show `signer_isolation: separate-user` and the ledger owned by `_tracekit`.
 - A quick isolation test: `echo x >> /var/lib/tracekit/ledger/ledger.jsonl` as your own user must fail.
 
 If any of that is wrong, please open an issue with the output. Until it has been validated on hardware the
@@ -51,7 +51,8 @@ Windows has no peer-credential call that Python exposes. Because the signer shar
 deployment's evidence is only as strong as its witness: point `--witness` at a repository or share the agent's user
 cannot rewrite (docs/witnesses.md).
 
-Codex and Gemini CLI run hooks through PowerShell on Windows (Codex through cmd.exe when PowerShell isn't found or the session has no single local environment), so
+Codex, Gemini CLI and Qwen Code (0.15.0 and later, which reads the hook's `"shell"`) run hooks through PowerShell on
+Windows (Codex through cmd.exe when PowerShell isn't found or the session has no single local environment), so
 `tracekit init` writes the interpreter's path in their hook commands bare when it needs no quotes, which both shells
 run, and otherwise with PowerShell's call operator (`& "<python>" -I ...`).
 
