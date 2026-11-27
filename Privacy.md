@@ -4,8 +4,9 @@ Default: **redact, then hash.** Content is replaced by `{"hash": "sha256:…", "
 
 ## Content capture: hashed or full
 
-What the agent did (the command, the file path, the URL) is always recorded in clear. What it read or wrote (file
-contents, command output, prompts, fetched pages) is controlled by `content_capture` in the policy:
+What the agent did (the command, the file path, the URL, and each of them in a call on several) is always recorded in
+clear. What it read or wrote (file contents, command output, prompts, fetched pages) is controlled by
+`content_capture` in the policy:
 
 - `hashed` (default): the content is stored as a SHA-256 hash and its size. You can prove a file or output matches a
   known one, but you cannot read the content back from the log, so the log never becomes a copy of your code or data.
@@ -23,7 +24,11 @@ reasoning_capture: true      # also record the model's own text from the Claude 
 
 Point Tracekit at it:
 
-- **dev mode:** set `TRACEKIT_POLICY=/path/to/policy.yaml` in the environment the agent (and so its hooks) runs in.
+- **dev mode (v1):** set `TRACEKIT_POLICY=/path/to/policy.yaml` in the environment the agent (and so its hooks) runs
+  in. Only the v1 engine reads it. The v2 dev signer (`tracekit init --dev --v2`, SDK agents) ignores it and runs the
+  dev pack: to run a v2 policy of your own, see [run your own policy on your
+  machine](Policy-Guide#run-your-own-policy-on-your-machine); `content_capture` is v1's too, and v2's equivalent is
+  [the content vault](#the-content-vault).
 - **system mode:** `TRACEKIT_POLICY` is ignored. Put a root-owned copy outside the agent's reach, set `"policy"` to its
   path in `/etc/tracekit/client.json`, then run `sudo /opt/tracekit/bin/python -I -m tracekit migrate --system` to pin it and restart `tracekitd`.
 
@@ -36,13 +41,16 @@ Both settings are off by default, recorded in each run's `run.start`, and the ve
 | `run.start` | agent, model, host, os_user, cwd, commit, policy, fail_mode, sandbox | clear | clear |
 | `run.start` | repo (git remote URL) | clear, credentials redacted | same |
 | `user.prompt` | content | hash | redacted text |
-| `tool.call` | `command`, `file_path`, `notebook_path`, `path`, `url`, `pattern`, `query`, `glob`, `description`, `subagent_type`, `child_agent_id`, `timeout`, `run_in_background`, `offset`, `limit` | clear, redacted | clear, redacted |
+| `tool.call` | `command`, `file_path`, `notebook_path`, `path`, `url`, `pattern`, `query`, `glob`, `description`, `subagent_type`, `child_agent_id`, `timeout`, `run_in_background`, `offset`, `limit`, `commands`, `paths`, `urls` | clear, redacted | clear, redacted |
 | `tool.call` | everything else (file contents for Write/Edit, `old_string`/`new_string`, MCP arguments) | hash | redacted text |
 | `policy.decision` | decision, rule_ids, reasons | clear | clear |
 | `tool.result` | output | hash | redacted text |
 | `tool.result` | ok, duration_ms | clear | clear |
 | `model.message` | content (only with `reasoning_capture`) | hash | redacted text |
-| `model.exchange` (proxy) | model, status, stop reason, tool_use ids and names, timing | clear | clear |
+| `model.exchange` (proxy) | model, status, stop reason, tool_use ids and names, timing, token usage | clear | clear |
+| `model.exchange` (v2: LLM gateway) | model, stop reason, tool_use ids and names, usage (input, output, cache-read and cache-write tokens), the record's signed time | clear | clear |
+| `model.exchange` (v2: Claude Code transcript tailer) | model, the message id, usage (input, output, cache-read and cache-write tokens, once per message), each tool use's id and name, the ids of the tool results sent since the last response (`tool_results_sent`), the record's signed time | clear | clear |
+| `model.exchange` (v2: Claude Code transcript tailer) | the transcript line: the model's thinking, text and tool uses, the line's own timestamp | salted commitment; the line is kept only in the [content vault](#the-content-vault), when the signer keeps content | same |
 | `model.exchange` (proxy) | request body, response body | hash (after redaction) | redacted text |
 | `model.exchange` (proxy) | HTTP headers, including `x-api-key` / `authorization` | **never recorded** | **never recorded** |
 | every hook event | `transcript` mark: path, length, sha256 of the transcript | clear (hash only, never content) | same |
@@ -53,7 +61,7 @@ Both settings are off by default, recorded in each run's `run.start`, and the ve
 
 ## Redaction patterns
 
-Private key blocks, Anthropic / OpenAI / GitHub / AWS (access and secret keys) / Slack / Google / Stripe / npm tokens, `Authorization:` bearer values, JWTs, credentials in connection strings, `KEY=value` / `token: value` style assignments, and every value of a `KEY=value` line when the tool call read or printed a `.env` file. Dictionary keys are redacted too, and the same rules apply to hook, proxy and transcript content. Matches become `[REDACTED:<kind>]` and the field is marked `redacted: true`. Redaction runs **before** hashing, so a hash never commits to a secret.
+Private key blocks, Anthropic / OpenAI / GitHub / AWS (access and secret keys) / Slack / Google / Stripe / npm tokens, `Authorization:` bearer values, JWTs, credentials in connection strings, `KEY=value` / `token: value` style assignments (not where the name is about a secret: a count, size, limit, switch, kind or version of one, or a maximum or number of them, such as `max_tokens`, `token_count`, `password_min_length`, `secret_scanning_enabled` or `credential_type`), and every value of a `KEY=value` line when the tool call read or printed a `.env` file. Dictionary keys are redacted too, and the same rules apply to hook, proxy and transcript content. Matches become `[REDACTED:<kind>]` and the field is marked `redacted: true`. Redaction runs **before** hashing, so a hash never commits to a secret. In a command, any value (a pattern's match, an assignment's, a `.env` line's) is hidden only up to where the shell ends its word (a blank, a line end, an operator, a redirection or code outside quotes) and never past a quote it didn't open, so what the command runs after it stays in clear. The same holds in code a shell runs from the command: a `$(...)`, a heredoc or herestring a shell reads, an `sh -c` or `eval` script. Elsewhere a value is hidden as far as its rule reads, as in content: in a comment, a heredoc body a program reads as data (`cat > f`, `tee`) or as its program (`python3 <<EOF`), an interpreter's `-c` program and each word of an argument list; when the command names a `.env` file, a heredoc body's `KEY=value` lines are hidden to their ends, up to the body's end line. A variable's name (`$TOKEN`) is no value and stays in view. An assignment's value is hidden whole, in a command and in content: one in quotes to the quote that closes them, also where the quote opens before its name (`-H "X-Api-Token: a b"`, `echo "token: a b"`), with every part its word joins (`TOKEN="a"' b'`, `TOKEN=a\ b`; in a command, `TOKEN="a$(x)b"` with its `$(x)` in view). A private key is hidden whole. The spellings of a secret that are not `KEY=value` are hidden too: a JSON or Python key's value (`"password": "x"`), a string with a prefix or triple quotes (`r'x'`, `"""x"""`), the lines of a YAML block scalar (`password: |`), the value of a long option that ends in a secret word (`--token x`, `--api-key=x`; not `--secret-id` or `--password-file`, which name a secret or its place), `curl -u user:x` (the part after the colon), `sshpass -p`, `mysql -px` and `mariadb -px`, `redis-cli -a`, `docker login -p`, `gh secret set -b` and `npm config set <key> <value>` for a key that names a secret (sshpass's and redis-cli's only before the command they run or send), and, in a structured argument, the string at a key that ends in a secret word (`API_TOKEN`, `Authorization`, `X-Api-Key`) or a `{"name": "Authorization", "value": "…"}` pair's value. A value those programs only read as data stays clean in a held call's copy; another program's quoted option value does not. A held call's copy may hide only clean values: one word of plain text with no blank or shell character, not where a program runs, read exactly as bash reads it. A blank in such a credential is clean too where one pair of quotes holds the value alone and the line's own command gives it to that program, not through a wrapper, `sh -c`, `eval`, a heredoc or a substitution (`mysql -p'a b'`, `redis-cli -a 'a b'`): the program gets it as one word. A held call whose copy would hide more is denied, never asked (`TK-HIDDEN-CODE`, [policy](Policy)): no person can see what they would approve. Where the signer can't read the command as bash does, a value is hidden as content rules read it, and a held call is denied if one is.
 
 Redaction is pattern-based and will miss secrets it doesn't recognise. A command line kept in clear can still contain one. If that's a concern, deny the pattern in policy or keep bundles internal.
 
@@ -62,6 +70,7 @@ Redaction is pattern-based and will miss secrets it doesn't recognise. A command
 - **Paths and commands are in clear** (after redaction): file names, URLs, search queries and whole command lines can themselves be sensitive.
 - **Hashes of low-entropy content can be guessed**: a hashed "yes", a short prompt or a known file can be confirmed by hashing candidates. Hashes are unsalted so reviewers can match known files; treat them as confirmable. The v2 signer publishes salted commitments instead (below).
 - **Sizes and timing**: content sizes, tool durations and timestamps reveal activity patterns even when content is hashed.
+- **Token counts**: a model response's usage is in clear (the gateway's records, and the transcript tailer's for Claude Code), so its output tokens say how long each reply was, and its input and cache counts how large the context was, even where the text is only committed.
 - **Correlation**: the same file hashed in two runs links them; tool_use ids link proxy and hook events by design.
 - **Witnesses** learn when checkpoints happen and how many records exist, nothing else.
 
@@ -76,8 +85,22 @@ With the v2 signer service (`tracekit signer serve`), the signer redacts itself,
 - **What is redacted where.** A tool result and error (`complete`) go through the same redaction patterns before the
   signer commits to them; when the call's `command`, `file_path`, `path` or `pattern` mentions a `.env` file, every
   `KEY=value` line is redacted too. The signer's copy of a pending call's arguments, which the approver sees, is
-  redacted the same way and shows `[REDACTED:<kind>]` markers. The policy decides on the unredacted arguments: the
-  signer saw them, the record never holds them.
+  redacted the same way and shows `[REDACTED:<kind>]` markers, but in a shell line (a `command`, `cmd` or `script`
+  argument and the like, a typed call's `typed_line`, `process_manage` text) a value is hidden only up to where the
+  shell ends its word, as above, in the code it runs too, which the policy's own shell parser finds where the line holds
+  it (a script `sh -c`, `eval`, `ssh`, `watch` or `trap` runs, a heredoc a shell reads). What runs after it stays in
+  view; a comment and a heredoc body a program reads as data are text, redacted as content. A variable's name
+  (`$TOKEN`) is no value where bash expands it; in `'...'`, `$'...'`, after a backslash or in a body kept as written it
+  is text, and hidden. A code runner's arguments TK-S012 holds (`code`, `source`, `input` …; `args`, `argv`) are read
+  as its program and as an argv. A held call whose copy would hide more than clean values is denied instead
+  (`TK-HIDDEN-CODE`, [limits](Limits)). When
+  redaction may have hidden more than values in an argument (more than 256 characters, or text with a
+  blank, a line end, a quote or another character the shell reads), the copy's argument starts with a line saying how
+  many characters it hid, `# [N characters hidden by redaction]`, and which characters of shell code were among them
+  (`, among them ; and a line break, which a shell can read as code]`): a shell comment, so what reads the copy as a
+  command (`tracekit analyze --v2`, `tracekit why`) reads the rest as before. The copy the signer keeps of a call it
+  doesn't hold has no such line. The policy decides on the unredacted arguments:
+  the signer saw them, the record never holds them.
 - **The manifest.** A `tool.result` record carries `redaction: {rules, count, client_claimed}`: the rules that fired
   and how often, never the values. A client may send content it already redacted (`redacted: true` and its own
   `redaction: {rules, count}`); the signer records that claim under `client`, redacts again anyway, and adds
@@ -133,7 +156,8 @@ content: {retain: true, retention_days: 30, max_record_bytes: 1048576}   # defau
   `tracekit_content_keys` (schema version 2: run `tracekit signer migrate`). Neither is in the readers' grants.
 - **Access is signed.** Only the signer reads the vault, through the `content_get` RPC: `{run_id, seqs (at most 1000
   run_seqs), purpose}`, for a run of the caller's tenant. The caller needs the `content_read` grant in `authorize`,
-  which no identity has by default (agents never do). Each item comes back as `{content, salt}`, with the record's salt
+  which no identity has by default (agents never do). Each item says its record's `type` (and an `input.observed`'s
+  `source`, RPC version 25) and comes back as `{content, salt}`, with the record's salt
   as `tracekit signer reveal` gives it, so the caller recomputes the commitment, as `{content, redacted: true}` (no
   salt) for decision arguments redaction changed and for a model exchange redaction changed whose `tool_uses` carry
   `args_commitment` (the record's salt opens those too, over the arguments before redaction), or as `{state: not_retained | too_large
@@ -141,7 +165,12 @@ content: {retain: true, retention_days: 30, max_record_bytes: 1048576}   # defau
   tenant's signer run (`tracekit/signer`). From the shell: `tracekit signer content get --run R --seq N... --purpose
   CASE-1`; from Python: `Client().content_get({...})`.
 - **Erasure.** `tracekit signer content erase --run R [--reason TEXT]` (the `content_erase` grant, never a default), and
-  retention: at the signer's start and every hour after, runs whose key was stored more than `retention_days` ago.
+  retention: at the signer's start and every hour after, runs whose key was stored more than `retention_days` ago,
+  except, on the dev signer, a run holding nothing but a person's answers to TIPS' lessons, at most 64 (each
+  `tracekit:lessons:person` observe is an action, a lesson's id, its text's sha256 and, on a retire, the record that
+  disproved it (`RUN:SEQ`); the signer refuses any other value under that source), which the Claude Code hook reads
+  back before it gives a lesson
+  ([coding agents](Coding-Agents#lessons-at-the-first-prompt)). Other signers keep no such exception.
   Both delete the run's wrapped key and its blobs, then write a signed `content.erased{run_id, reason, by}`: the record
   is written only once the key is gone (a storage error writes none, and the erasure can be retried). The signer keeps
   nothing more for an erased run in its live store. Erasure doesn't reach copies taken before it: a backup, a WAL
@@ -167,11 +196,11 @@ content: {retain: true, retention_days: 30, max_record_bytes: 1048576}   # defau
   reasoning and text before each tool call can be read by `tracekit analyze --v2`; with it off, the record holds only
   the commitment.
 - **Model messages from integrations and coding agents.** A framework integration records each model message it sees,
-  and a Codex, Gemini CLI or Cursor hook what the model said since the last hook (from Codex's rollout, Gemini CLI's
-  chat recording, Cursor's `afterAgentThought` and `afterAgentResponse`): a commitment always, and the message (its
-  reasoning, sealed forms byte for byte, text and calls) as the record's `body` only when the signer says the vault is
-  on. Without the vault the text stays where it came from: the framework's memory, the agent's own files
-  ([reasoning](Reasoning)).
+  and a Codex, Gemini CLI, Cursor or Crush hook what the model said since the last hook (from Codex's rollout, Gemini
+  CLI's chat recording, Cursor's `afterAgentThought` and `afterAgentResponse`, Crush's `TurnEnd`
+  `last_assistant_message`): a commitment always, and the message (its reasoning, sealed forms byte for byte, text and
+  calls) as the record's `body` only when the signer says the vault is on. Without the vault the text stays where it
+  came from: the framework's memory, the agent's own files ([reasoning](Reasoning)).
 - **Reasoning summaries through the LLM gateway.** The gateway asks the provider to show the reasoning a request has
   the model do but hides ([gateway](LLM-Gateway#readable-reasoning); `show_reasoning: false` turns it off), so its
   responses carry the provider's summaries of the reasoning, to the agent and, with the vault on, into the response's
@@ -185,12 +214,34 @@ content: {retain: true, retention_days: 30, max_record_bytes: 1048576}   # defau
 - **Bundles never hold vault content.** A bundle that holds `content.accessed` or `content.erased` records needs a 1.1
   verifier.
 
+## The lessons folder
+
+TIPS' [lessons](Viewer#lessons) read the dev signer's vault (the calls' arguments and the typed part of your
+prompts), each read a signed `content.accessed` record with purpose `tracekit tips` or `tracekit view`. Nothing is
+written until you approve a lesson (or add one). Then `<dev data dir>/lessons/` holds, per Claude Code project folder,
+one Markdown note per lesson and a `MEMORY.md` index: the lesson's text (an identifier the agent searched for, a path,
+a program, a flag or a setting, an error's name, or your own sentence quoted as you typed it), its kind, its status,
+when you approved it, the `run:run_seq` of up to 8 signed records it rests on, and that of the signed record of your
+answer (an observe whose kept value is the action, the id and the sha256 of the lesson's text, never the text). A
+lesson whose text matches a secret's shape, a bank
+number or a value the signer redacted is refused, never cut. A retire may name the record that disproved the lesson
+(`--because RUN:SEQ`, kept in the note as `retired_because` and in the signed answer): its run id and seq, never the
+record's content. The folder is a git repository: every approve, retire, restore and add is a commit, so its history
+keeps what a retired lesson said. A session's run keeps, in the vault, the ids of the lessons it was given and the
+block's sha256, never their text.
+
+The dev data dir is `~/Library/Application Support/tracekit/data` on macOS, `$XDG_DATA_HOME/tracekit` (else
+`~/.local/share/tracekit`) on Linux and `%LOCALAPPDATA%\tracekit` on Windows. To erase the lessons and their history,
+delete the folder: `rm -rf "<dev data dir>/lessons"`; a later approve starts a new one. Retiring a lesson stops it
+being given but keeps it, and its text stays in the git history until the folder is deleted. Erasing a run's content
+(`tracekit signer content erase --run R`) doesn't touch a lesson already approved from it.
+
 ## What leaves the machine
 
 - The ledger stays on the signer host.
 - Witnesses get only checkpoint hashes, `seq`, `kid` and timestamps, never content.
 - v2 witnesses, the public witness included (the default once it is deployed; `--no-witness` opts out), get each
-  log's origin (signer.yaml `origin`, default `tracekit.local/<log id>`; each tenant's registry log is
+  log's origin (signer.yaml `origin`, default `tracekit.local/k<SHA-256 of the log key>`; each tenant's registry log is
   `<origin>/registry/<hash>`, never the tenant's name) and log vkey, its tree sizes and root hashes, the log's
   signature, and the time each checkpoint is sent, so they learn how often and how much each log grows. The public
   witness stores per origin the key, the latest size and root and the last time it cosigned, and the client address
@@ -205,6 +256,15 @@ content: {retain: true, retention_days: 30, max_record_bytes: 1048576}   # defau
   model provider, through your LLM gateway, the `approval_review` view of each approval it answers: the tool, the rules'
   reason and rationale, the bounds and budget left, and the signer's **redacted** copy of the tenant's arguments. It
   serves only the tenants its config lists; leave a tenant out when its arguments must not reach a model provider.
+  As [the AI approver](Approvals#the-ai-approver) on a laptop it sends the endpoint you name (`url`, with your own
+  key) the same view plus the run's last calls (tool, decision, rules), people's reasons on earlier answers and the
+  playbook. It reads no file of the project.
+- With the AI approver on, an `approval.request` of a rule `approval_agent` lists records its precedent key in the
+  clear: the rules, the tool, what each rule read of the call, and the project folder's name. For `TK-A025` that is
+  how each package source was selected and the source's scheme, host and port, never its path (a path can hold a
+  token); for `TK-A062` and `TK-SHELL-PARSE` the command, redacted as the approver's copy is (`.env` values too) and
+  cut to 256 characters. In a run that isn't clean (a secret read, lost events) the key shows no target at all. Its
+  digest over the full key is a commitment, so what redaction or the cut left out can't be confirmed by a guess.
 - `tracekit analyze --v2 --review` (off unless you pass it) sends the model at `--review-url` (default: the reviewer
   it picks of those configured, `TRACEKIT_REVIEW_URL`'s, else the Anthropic or OpenAI API whose key is set, preferring
   another model family than the agent's; [findings](Findings#the-reviewer-model-tk-x210)) one JSON copy of the run it analyses, cut to about 48,000 characters: what the person asked, what the model

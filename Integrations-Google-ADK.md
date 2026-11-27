@@ -10,10 +10,11 @@ its `after_tool_callback` and `on_tool_error_callback` record the outcome. ADK's
 ## Install
 
 ```bash
-pip install tracekit-ai "google-adk>=2.12,<2.13"
+pip install tracekit-ai "google-adk>=2.12,<3"
 ```
 
-Tested with Google ADK 2.12, which needs Python 3.11+.
+Tested with Google ADK 2.12 and 2.15, which need Python 3.11+. A later 2.x installs and the hook says once that it
+is untested; CI runs the newest 2.x on every change.
 
 ## Setup
 
@@ -33,7 +34,7 @@ with Client().run(agent="support-agent") as run:
 Construct the plugin yourself: `tracekit.instrument()` doesn't add it. An `AsyncRunHandle` works as well as a
 `RunHandle`. List it first in `plugins` (a warning says so when it isn't): ADK runs plugin callbacks in that order and
 stops at the first that answers. Then `tracekit last` exports and verifies the run. A runnable offline example (a
-scripted model, no API key): [`examples/v2/google_adk`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/google_adk/README.md).
+scripted model, no API key): [`examples/v2/google_adk`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/examples/v2/google_adk/README.md).
 
 ## What it does
 

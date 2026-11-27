@@ -7,10 +7,12 @@
 
 | Mode | Command | Key | Runs as |
 |---|---|---|---|
-| System (Linux; macOS experimental) | `sudo /usr/bin/python3 -m tracekit init --user <agent-user>` (macOS: add `--experimental-macos`) | `/var/lib/tracekit/keys/signer.key` (0600, dir 0700) | OS user `tracekit` under systemd (macOS: `_tracekit` under launchd) |
+| System (Linux; macOS experimental) | from a root-owned clone of the release ([laptop system mode](Deploy#laptop-system-mode)), `sudo /usr/bin/python3 -m tracekit init --user <agent-user>` (macOS: add `--experimental-macos`) | `/var/lib/tracekit/keys/signer.key` (0600, dir 0700) | OS user `tracekit` under systemd (macOS: `_tracekit` under launchd) |
 | Dev (any OS) | `tracekit init --dev` | `~/.tracekit-signer/keys/signer.key` | your own user. **Bundles record `signer_isolation: same-user` and the verifier warns** |
 
 The public key is `keys/signer.pub`; it is copied into every bundle. The key id is `ed25519:` + the first 16 hex characters of `sha256(pubkey)`.
+
+`sudo /opt/tracekit/bin/python -I -m tracekit uninstall --system --user <agent-user>` removes system mode: its hooks, services, `/opt/tracekit` and client configs. It keeps the key and the ledger in `/var/lib/tracekit`, and the `tracekit` user, unless you add `--purge` ([limits](Limits)).
 
 **Why a separate OS user and not the OS keychain.** A keychain protects the key's bytes, but it signs whatever a process in the user's session asks it to. An agent running in that session could ask it to sign forged or rewritten records, and could still delete or rewrite the ledger file. A separate user owns both the key and the ledger, so the agent's user can only append through the socket and can never rewrite what is there.
 

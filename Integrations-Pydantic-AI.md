@@ -10,10 +10,11 @@ that gates every tool call an agent makes, and every output function the model c
 ## Install
 
 ```bash
-pip install tracekit-ai "pydantic-ai-slim[openai]>=2.57,<2.58"
+pip install tracekit-ai "pydantic-ai-slim[openai]>=2.57,<3"
 ```
 
-Tested with Pydantic AI 2.57, which needs Python 3.11+. Pick the extra for your model provider (`[openai]`,
+Tested with Pydantic AI 2.57 and 2.71, which need Python 3.11+. A later 2.x installs and the capability says once
+that it is untested; CI runs the newest 2.x on every change. Pick the extra for your model provider (`[openai]`,
 `[anthropic]`, ...); the capability itself needs none.
 
 ## Setup
@@ -36,7 +37,7 @@ the OpenAI, Anthropic and Google Gen AI SDKs (autotrace). An `AsyncRunHandle` wo
 Every agent needs the capability, a delegate agent a tool calls included: an agent built before `instrument()` or
 without `Tracekit(run)` runs its tools ungated. To gate one run of an agent you don't build, pass it to the run:
 `agent.run(..., capabilities=[Tracekit(run)])`. A runnable offline example (a `FunctionModel`, no API key):
-[`examples/v2/pydantic_ai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/examples/v2/pydantic_ai/README.md).
+[`examples/v2/pydantic_ai`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/examples/v2/pydantic_ai/README.md).
 
 ## What it does
 

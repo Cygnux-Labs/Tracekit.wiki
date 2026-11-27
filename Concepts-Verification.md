@@ -92,7 +92,7 @@ bundle, on 58 deliberately broken ones, on every structural mutation of a closed
 (each entry dropped, repeated or added, each line deleted, repeated, swapped or cut, each inclusion proof one edit
 away), and on tampered copies of bundles from a real signer. That catches a bug in one verifier; it can't catch a
 check both leave out, which then passes in both alike. A third verifier, in Go
-([contrib](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/independent-go-verifier/README.md), experimental), must give the reference's verdict on every
+([contrib](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/independent-go-verifier/README.md), experimental), must give the reference's verdict on every
 golden bundle in CI; it implements fewer checks, and reports a bundle that needs the others `UNVERIFIABLE`.
 
 The TypeScript verifier doesn't check SLH-DSA lines, Rekor anchors, record-key certificates or `tracekit why` findings
@@ -117,7 +117,7 @@ command-line verifiers ([reading a verify report](Verdicts#verify-in-your-browse
 
 ## Verifying in CI
 
-The repository's GitHub Action verifies a bundle in a workflow (`uses: Cygnux-Labs/Tracekit@v1.6.0`, a release tag or
+The repository's GitHub Action verifies a bundle in a workflow (`uses: Cygnux-Labs/Tracekit@v1.8.0`, a release tag or
 its commit SHA, not `main`, with `bundle:`, and `key:` or `witness:` for v1 or `trust:`, a pinned trust config, for v2);
 an unanchored bundle fails the step unless `require-anchor: "false"`
 ([verify in GitHub Actions](Verdicts#verify-in-github-actions)).
@@ -125,8 +125,8 @@ an unanchored bundle fails the step unless `require-anchor: "false"`
 ## Reference
 
 [Reading a verify report](Verdicts) · [auditor guide](Auditor-Guide) · the verifier:
-[`tracekit/verify/v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/verify/v2.py) · the TypeScript verifier:
-[`sdk/typescript/src/verify/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/sdk/typescript/src/verify)
+[`tracekit/verify/v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/verify/v2.py) · the TypeScript verifier:
+[`sdk/typescript/src/verify/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/sdk/typescript/src/verify)
 
 ---
 

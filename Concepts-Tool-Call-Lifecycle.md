@@ -120,22 +120,26 @@ What the verifier checks: [verification and assurance](Concepts-Verification).
 ## The RPC surface
 
 Clients and services talk to the signer over a Unix socket, loopback TCP (Windows dev mode) or HTTPS, in JSON frames:
-one per line on a socket, one per request over HTTPS. The protocol is versioned: Tracekit 1.4 speaks version 19 and
-its signer serves clients from version 15 up, so older clients keep working. A client refuses a signer that can't
+one per line on a socket, one per request over HTTPS. The protocol is versioned, and the signer serves clients from
+version 15 up, so older clients keep working ([api](Api) lists what each version added). A client refuses a signer that can't
 serve its version, so upgrade the signer before its clients ([deploy](Deploy#upgrading)).
 
 | Group | Calls |
 |---|---|
-| Runs and events | `register_run`, `decide`, `complete`, `observe`, `state_write`, `model_event`, `constraint_add`, `close_run`, `status`, `read`, `checkpoint_nudge` |
+| Runs and events | `register_run`, `decide`, `complete`, `observe`, `state_write`, `model_event`, `constraint_add`, `close_run`, `status`, `read`, `checkpoint_nudge`, `call_state`, `call_claim` |
 | Approvals | `approval_request`, `approval_wait`, `approval_decide`, `approval_decide_on_behalf`, `approval_get`, `approval_consume`, `approval_list`, `approval_abandon`, `approval_review`, `approval_revoke`, `approval_agents`, `passkey_register` |
 | Services | `delegate_run`, `tailer_heartbeat`, `tailer_lost`, `observe_effect`, `decision_import` |
 | Content and findings | `content_get`, `content_erase`, `why_finding`, `review_finding` |
+| Grants and export | `grant_issue`, `grant_list`, `grant_revoke`, `export_run` |
+| PCM (experimental) and channels | `pcm_sign`, `pcm_grant`, `pcm_delegate`, `pcm_evidence`, `channel_open` |
 | Operators | `incident_list`, `incident_show`, `incident_resolve`, `run_hold`, `run_quarantine`, `run_resume`, `response_pause`, `response_resume`, `suspend`, `unsuspend` |
 
 What the newer versions added: 17 (Tracekit 1.3) the gateway's tool-result digests for
 [verified tool results](Concepts-Custody#the-llm-gateway); 18 kernel sensor effects on `observe_effect`; 19 `review_finding`
 (signed findings of `tracekit analyze --v2`), `constraint_add`, OpenShell's imported events and the gateway's
-`amended` fields.
+`amended` fields; 24 `call_state` (what the signer recorded of a call's latest attempt, which the LangChain gate reads
+when a ToolNode runs again after a resume) and `call_claim` (the one pass that goes on with an approved call after
+its tool paused the run itself).
 
 State-changing calls carry a `request_id`. A retry with the same id and payload returns the original answer; the same id
 with a different payload is a `conflict`.
@@ -143,9 +147,9 @@ with a different payload is a `conflict`.
 ## Reference
 
 [Architecture](Architecture) · [quickstart](Quickstart) · the signer:
-[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/signer/service.py), the writer:
-[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/signer/pipeline.py), the RPC contract:
-[`tracekit/signer/rpc_schema.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/signer/rpc_schema.py)
+[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/service.py), the writer:
+[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/pipeline.py), the RPC contract:
+[`tracekit/signer/rpc_schema.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/rpc_schema.py)
 
 ---
 

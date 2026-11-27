@@ -30,7 +30,7 @@ experimental.
 | `tracekit why`: investigation, replay, signed findings | [why](Tracekit-Why) |
 | `tracekit graph`: graph and report built from v2 bundles | [graph](Graph) |
 | `tracekit report`: a week of a signer's store on one page, as text or JSON | [viewer](Viewer#weekly-report) |
-| `tracekit audit`: Claude Code transcripts replayed through the policy, read-only and not a record | [audit](Audit) |
+| `tracekit audit`: the transcripts of the agents in [audit's readers table](Audit#what-it-reads) replayed through the policy, read-only and not a record | [audit](Audit) |
 | `tracekit tips`: the viewer's TIPS page as text or JSON | [viewer](Viewer#tracekit-tips) |
 | Model receipts: the coding-agent hooks' receipts of the weights files a call wrote, and `tracekit verify-model` | [coding agents](Coding-Agents#weights-files-a-call-wrote) |
 | Detection and containment: sequences and limits, holds, quarantine, suspensions, incidents, the webhook outbox | [incidents](Incidents), [webhooks](Webhooks) |
@@ -58,10 +58,18 @@ experimental.
 | The signer outside a Kubernetes agent-sandbox `Sandbox` (tested end to end on a kind cluster with agent-sandbox v1.0.7; not with a gVisor or Kata RuntimeClass) | [agent-sandbox](Integrations-Agent-Sandbox) |
 | System mode on macOS (`--experimental-macos`) | [platforms](Portability) |
 | Harness binding and the transcript tailer | [quickstart](Quickstart#system-mode-linux-macos-experimental) |
-| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/plugin/README.md) |
+| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/plugin/README.md) |
 | The sandbox-runtime decider (`tracekit srt-decider`; tested against a stand-in that speaks srt-proxy's decider protocol, not a released srt-proxy) | [sandbox-runtime](Integrations-Sandbox-Runtime) |
 | Codex CLI, Cursor, Gemini CLI and OpenCode 1.x hooks (checked against recorded hook payloads, OpenCode's written in its documented shape, not the live tools) | [coding agents](Coding-Agents) |
+| GitHub Copilot CLI hooks (1.0.107 or later; run in live Copilot CLI 1.0.107 sessions on Linux with the one model the test plan offered, the tools Copilot gives other models mapped from its bundle; not on Windows, in the VS Code agent or the cloud agent) | [coding agents](Coding-Agents) |
 | goose, Qwen Code, Factory Droid, Antigravity CLI, Crush and Devin hooks (written to each harness's published hook documentation and tested against payloads in that shape, not the live tools), and Kilo Code's plugin (OpenCode's, run with the Kilo CLI 7.8.18 on Linux, not in its VS Code extension) | [coding agents](Coding-Agents) |
+| Kiro CLI hooks (checked against payloads recorded from Kiro CLI 3.3.0 on Windows 11) | [coding agents](Coding-Agents) |
+| Cline hooks (checked against payloads recorded from Cline CLI 3.0.74 and the VS Code extension 4.1.26 on Linux, each driven by a scripted model) | [coding agents](Coding-Agents) |
+| CodeBuddy Code hooks (written to its bundled code, 2.183.0, and tested against payloads derived from that code, not a live CodeBuddy session) | [coding agents](Coding-Agents) |
+| jcode hooks (checked against hook payloads recorded from jcode v1.0.0-preview.424 on Linux, driven by a scripted model) | [coding agents](Coding-Agents) |
+| Open Interpreter hooks (checked against payloads recorded from Open Interpreter 0.0.61 on Linux, driven by a scripted model) | [coding agents](Coding-Agents) |
+| The gptme plugin (checked against hook payloads recorded from gptme 0.36.0 on WSL2, driven by a scripted model) | [coding agents](Coding-Agents) |
+| OpenHands hooks (tested through the released CLI's SDK, 1.21.0: its `HookManager` with its real tools and Tracekit's installer) | [coding agents](Coding-Agents) |
 | The Hermes Agent plugin (`integrations/hermes/`; tested against a stand-in for the sequential path of Hermes's agent loop and its plugin hook dispatch as v0.22.5's source defines them, not a running Hermes) | [Hermes Agent](Integrations-Hermes) |
 | CrewAI (unit tests against a stand-in, and the example against real CrewAI 1.15.x in a CI job of its own; not yet run through `tests/adapter_contract.py`) | [CrewAI](Integrations-CrewAI) |
 | Browser Use (its real-library contract runs nightly only) | [Browser Use](Integrations-Browser-Use) |
@@ -75,6 +83,7 @@ experimental.
 | The import of OpenShell's OCSF events into each sandbox's run (tested with log batches built as OpenShell's exporter writes them, not a live OpenShell) | [OpenShell](Integrations-OpenShell#openshells-ocsf-events) |
 | The LiteLLM guardrail for LiteLLM's MCP gateway (tested against LiteLLM's guardrail interface as its source defines it, not a running proxy) | [LiteLLM](Integrations-LiteLLM) |
 | Docker's MCP Gateway as an upstream of the MCP gateway (tested against a stand-in for `docker mcp gateway run`, not Docker's gateway itself) | [Docker MCP Gateway](Integrations-Docker-MCP-Gateway) |
-| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
-| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/contrib) |
+| LangSmith's Tool Gateway as an upstream of the MCP gateway (tested against a stand-in kit endpoint, not LangSmith's gateway) | [LangSmith Tool Gateway](Integrations-Langsmith-Tool-Gateway) |
+| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
+| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/contrib) |
 | The v1 signer path: `tracekitd`, `tracekit init` without `--v2`, `tracekit observe`, v1 adapters. Verifying v1 bundles stays stable. | [coding agents](Coding-Agents), [signing](Signing) |

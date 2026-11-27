@@ -24,7 +24,7 @@ A record is one line of JSON with exactly six keys:
 ```
 
 - `event` is the content: a decision, a result, an approval, a gap. Its fields follow a closed JSON Schema
-  ([`tracekit.event.v2.json`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/schema/tracekit.event.v2.json)), apart from one deliberately open slot,
+  ([`tracekit.event.v2.json`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/schema/tracekit.event.v2.json)), apart from one deliberately open slot,
   `ext` ([compatibility](#compatibility)).
 - `hash` is SHA-256 over the event in canonical JSON.
 - `kid` identifies the signing key: the SHA-256 of its public key, which also binds the algorithm.
@@ -55,7 +55,7 @@ JCS({alg, kid, log_id, seq, prev_hash, tenant, run_id, run_seq, run_prev_hash, h
 A signature only checks out if signer and verifier serialise the same bytes. Tracekit uses JCS (RFC 8785), and parses
 strictly first: it refuses duplicate keys, NaN and Infinity, integers outside ±(2^53−1), lone surrogates, invalid UTF-8
 and nesting deeper than 128 levels. Arguments that fail are denied (`TK-ARGS-INVALID`) rather than recorded ambiguously.
-Test vectors pin the encoding for other implementations: [tests/vectors](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/tests/vectors).
+Test vectors pin the encoding for other implementations: [tests/vectors](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/tests/vectors).
 
 ## Two chains
 
@@ -84,7 +84,7 @@ The tree is stored as C2SP tlog-tiles, which is storage, not evidence.
 A checkpoint is a C2SP signed note: the log's origin, tree size and root hash, signed by the log key.
 
 ```text
-tracekit.local/<log_id>
+tracekit.local/k<SHA-256 of the log key>
 <tree size>
 <base64 root hash>
 
@@ -162,12 +162,15 @@ What each version added:
 | 1.2.0 | Agent approvers, containment (incidents, holds, quarantine, suspensions), `effect.observed`, the coverage matrix, more gap kinds |
 | 1.3.0 | `reconcile.result_mismatch` and the `result_unchecked` gap ([verified tool results](Concepts-Custody#the-llm-gateway)) |
 | 1.4.0 | `constraint.added` and the `constraint_refused` gap (live constraints), `review` records with `cites` (signed findings), kernel sensor and OpenShell fields on `effect.observed` and `capture.gap`, `said_only` on model exchanges, the `ext` slot, and a run exported in parts (past 64 MiB of records) |
+| 1.6.0 | Intent grants (`intent.grant`, `intent.revoked`, `grant`), a Tracekit Box run's `box` label, `self_approved` |
+| 1.8.0 | `approval.decision`: the decision an approval was used for |
 
 **The `ext` slot.** From format 1.4.0, an addition an older verifier can leave unread doesn't need a new version. Any
 record may carry `ext`, an object of names to strict JSON values, and a record of type `ext` holds `data: {name, ...}`.
 They are signed, chained and included like every other record, so editing one still fails verification. A verifier
-from 1.4.0 interprets the names it knows (today `amended`, the fields an LLM gateway changed in a request, and
-`openshell.policy`, OpenShell's sandbox policy changes); for any other it prints a `not interpreted` warning, and the
+from 1.4.0 interprets the names it knows (today `amended`, the fields an LLM gateway changed in a request,
+`openshell.policy`, OpenShell's sandbox policy changes, `box`, `approval.decision` and the intent-grant names
+`intent.grant`, `intent.revoked` and `grant`); for any other it prints a `not interpreted` warning, and the
 bundle stays `VERIFIED`. A name may go in `ext` only if every line an older verifier prints stays true without it;
 anything a verifier must read to judge a run stays critical. The full table:
 [format v2 §9](Format-v2#9-bundle-layout).
@@ -175,7 +178,7 @@ anything a verifier must read to judge a run stays critical. The full table:
 ## Reference
 
 [Format v2](Format-v2) · [privacy](Privacy) · [issuer](Issuer) · records and signatures:
-[`tracekit/format/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/tracekit/format) · bundle export: [`tracekit/bundle_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/bundle_v2.py)
+[`tracekit/format/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/tracekit/format) · bundle export: [`tracekit/bundle_v2.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/bundle_v2.py)
 
 ---
 

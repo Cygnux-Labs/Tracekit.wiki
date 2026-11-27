@@ -3,7 +3,7 @@
 Everything on this page was recorded on a clean install of 1.2.0 (macOS, Python 3.9 and 3.11), with no API key: the
 commands are real, the output is real (paths shortened to `~/demo`), and the screenshots are the viewer as it ran.
 The verdicts in sections 2, 6 and 8 were recorded again for 1.6.0, whose `tracekit verify` prints a shorter one.
-The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/docs/walkthrough/terminal).
+The full terminal recordings are in [walkthrough/terminal/](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/docs/walkthrough/terminal).
 
 ![Clicking through the viewer: the run graph, a node, WHY DID IT HAPPEN? and FIND THE CAUSE](images/walkthrough/walkthrough.gif)
 
@@ -62,7 +62,7 @@ $ tracekit signer trust -o trust.json
 $ tracekit export --v2 --run a7ca7a32… -o run.tkb
 $ tracekit verify run.tkb --trust trust.json
 [PASS] manifest — every file is listed with its SHA-256 and nothing else is in the bundle
-[PASS] checkpoint — tracekit.local/2524cf9a… at tree size 30, signed by its pinned log key
+[PASS] checkpoint — tracekit.local/k2524cf9a… at tree size 30, signed by its pinned log key
 [PASS] signatures — 14 record(s), keys valid at their position
 [PASS] run chain — run 'a7ca7a32…' of tenant 'default', contiguous from run_seq 0
 …

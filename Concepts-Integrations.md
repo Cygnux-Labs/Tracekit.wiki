@@ -67,7 +67,7 @@ in a server, see the [quickstarts](Quickstart).
 | OpenTelemetry | Spans imported as tier T3 evidence (receipt only); runs exported as spans carrying record hashes | Experimental |
 
 Pydantic AI, Google ADK, Strands Agents, LlamaIndex, Haystack and Microsoft Agent Framework share one gate,
-[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
+[`tracekit/integrations/gate.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/integrations/gate.py): decide, wait for a person on `ask` (up to 5
 minutes), consume, record the outcome, and refuse the call when Tracekit itself fails. A fix to how calls are decided
 lands in all six. Each is tested against the real library but not yet run through the shared contract suite.
 
@@ -76,8 +76,8 @@ Other agents: the SDK's run handle ([custom agent](Quickstarts-Custom)).
 
 ## Coding agents
 
-`tracekit init --dev --v2` wires Claude Code's hooks to a dev signer; add `--agent codex`, `--agent cursor` or
-`--agent gemini` for the others (experimental). In system mode, `tracekit init --v2 --user AGENT` run as root
+`tracekit init --dev --v2` wires Claude Code's hooks to a dev signer; add `--agent NAME` for another coding
+agent ([coding agents](Coding-Agents), experimental). In system mode, `tracekit init --v2 --user AGENT` run as root
 ([laptop system mode](Deploy#laptop-system-mode)) does the same
 against the system signer. The Claude Code plugin (experimental) runs the same v2 hook; use it or `init`'s hooks, not
 both, or each call is decided twice.
@@ -85,7 +85,8 @@ both, or each call is decided twice.
 For Claude Code, each tool call runs the hook before and after:
 
 - **Before (`PreToolUse`):** the hook asks the signer to decide. A deny exits with code 2, which makes Claude Code block
-  the call. An ask waits up to 9 minutes for a person. An allow consumes and lets the call run.
+  the call. An ask returns at once with the command that approves it, and the agent's retry runs once it is approved;
+  with `TRACEKIT_APPROVAL_WAIT` set the hook waits for the answer, up to 9 minutes. An allow consumes and lets the call run.
 - **After (`PostToolUse`):** the hook reports the result. `SessionEnd` closes the run.
 - **Any error** in a `PreToolUse` hook (a missing id, an unreadable payload, a failed call) also exits 2: a tool call
   fails closed. A hook for any other event (a prompt, `Stop`) that fails exits 1, an error Claude Code shows without
@@ -125,6 +126,7 @@ Each page says what it was tested against; most have not yet run against a live 
 [E2B](Integrations-E2B), [microsandbox](Integrations-microsandbox),
 [agent-sandbox](Integrations-Agent-Sandbox), [agentgateway](Integrations-agentgateway),
 [LiteLLM](Integrations-LiteLLM), [Docker MCP Gateway](Integrations-Docker-MCP-Gateway),
+[LangSmith Tool Gateway](Integrations-Langsmith-Tool-Gateway),
 [Wassette](Integrations-Wassette), [Tetragon](Integrations-Tetragon), [Falco](Integrations-Falco).
 
 ## What real agents taught
@@ -139,8 +141,8 @@ Running two open-source agents through Tracekit ([case study](Case-Study-OSS-Age
 ## Reference
 
 [Quickstarts](Quickstart) · [coding agents](Coding-Agents) · [OpenTelemetry](OpenTelemetry) ·
-[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.6.0/tracekit/integrations) ·
-autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/tracekit/autowire.py)
+[TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/sdk/typescript/README.md) · integrations: [`tracekit/integrations/`](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/tracekit/integrations) ·
+autowiring: [`tracekit/autowire.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/autowire.py)
 
 ---
 

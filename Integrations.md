@@ -24,7 +24,8 @@ real library on every push to main and every pull request; each experimental pag
 | LlamaIndex | Experimental | [LlamaIndex](Integrations-LlamaIndex) |
 | Haystack | Experimental | [Haystack](Integrations-Haystack) |
 | Microsoft Agent Framework | Experimental | [Microsoft Agent Framework](Integrations-Microsoft-Agent-Framework) |
-| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/sdk/typescript/README.md) |
+| Inspect AI | Experimental | [Inspect AI](Integrations-Inspect-AI) |
+| Vercel AI SDK (TypeScript) | Experimental | [Vercel AI SDK](Integrations-Vercel-AI), [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/sdk/typescript/README.md) |
 
 Another agent: record its calls with the SDK's run handle ([custom agent](Quickstarts-Custom)).
 
@@ -33,17 +34,28 @@ Another agent: record its calls with the SDK's run handle ([custom agent](Quicks
 | Agent | Status | Guide |
 |---|---|---|
 | Claude Code hooks (`tracekit init --dev --v2`) | Stable | [quickstart](Quickstarts-Claude-Code) |
-| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/plugin/README.md) |
+| The Claude Code plugin | Experimental | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/plugin/README.md) |
 | Codex CLI, Cursor, Gemini CLI, OpenCode | Experimental | [coding agents](Coding-Agents) |
+| Kilo Code (`tracekit init --dev --v2 --agent kilo`) | Experimental | [coding agents](Coding-Agents) |
+| Devin CLI and Devin Desktop (`tracekit init --dev --v2 --agent devin`) | Experimental | [coding agents](Coding-Agents) |
 | goose (`tracekit init --dev --v2 --agent goose`) | Experimental | [coding agents](Coding-Agents#on-the-v2-signer) |
 | Qwen Code (`tracekit init --dev --v2 --agent qwen`) | Experimental | [coding agents](Coding-Agents) |
 | Factory Droid (`tracekit init --dev --v2 --agent droid`) | Experimental | [coding agents](Coding-Agents) |
 | Antigravity CLI (`tracekit init --dev --v2 --agent antigravity`) | Experimental | [Antigravity CLI](Coding-Agents#antigravity-cli) |
 | Crush (`tracekit init --dev --v2 --agent crush`) | Experimental | [coding agents](Coding-Agents) |
+| Cline, CLI and VS Code extension (`tracekit init --dev --v2 --agent cline`) | Experimental | [coding agents](Coding-Agents) |
+| gptme 0.36 (`tracekit init --dev --v2 --agent gptme`) | Experimental | [coding agents](Coding-Agents) |
+| OpenHands CLI (`tracekit init --dev --v2 --agent openhands`) | Experimental | [coding agents](Coding-Agents) |
+| GitHub Copilot CLI 1.0.107 or later (`tracekit init --dev --v2 --agent copilot`) | Experimental | [coding agents](Coding-Agents) |
+| CodeBuddy Code (`tracekit init --dev --v2 --agent codebuddy`) | Experimental | [coding agents](Coding-Agents) |
+| jcode (`tracekit init --dev --v2 --agent jcode`) | Experimental | [coding agents](Coding-Agents) |
+| Kiro CLI (`tracekit init --dev --v2 --agent kiro`) | Experimental | [coding agents](Coding-Agents) |
+| Open Interpreter 0.0.61 (`tracekit init --dev --v2 --agent interpreter`) | Experimental | [coding agents](Coding-Agents) |
 | Hermes Agent plugin | Experimental | [Hermes Agent](Integrations-Hermes) |
 
 The goose, Qwen Code, Factory Droid, Antigravity CLI and Crush hooks are written to each harness's published hook
-documentation and tested against payloads in that shape, not yet in a live session of the tool.
+documentation and tested against payloads in that shape, not yet in a live session of the tool. CodeBuddy Code's are
+written to its bundled code (2.183.0), with payloads derived from that code, not yet recorded in a live session.
 
 ## Sandboxes, gateways and sensors
 
@@ -57,7 +69,7 @@ pack. What each one records: [sandboxes, gateways and sensors](Concepts-Integrat
   [E2B](Integrations-E2B), [microsandbox](Integrations-microsandbox),
   [Kubernetes agent-sandbox](Integrations-Agent-Sandbox).
 - Agent and MCP gateways: [A2A gateway](A2A), [agentgateway](Integrations-agentgateway), [LiteLLM](Integrations-LiteLLM),
-  [Docker MCP Gateway](Integrations-Docker-MCP-Gateway), [Wassette](Integrations-Wassette).
+  [Docker MCP Gateway](Integrations-Docker-MCP-Gateway), [LangSmith Tool Gateway](Integrations-Langsmith-Tool-Gateway), [Wassette](Integrations-Wassette).
 - Kernel sensors: [Tetragon](Integrations-Tetragon), [Falco](Integrations-Falco).
 
 Tracekit's own [A2A gateway](A2A), [MCP gateway](MCP-Gateway), [LLM gateway](LLM-Gateway), [tool executor](Executor) and
@@ -73,6 +85,6 @@ Tracekit's own [A2A gateway](A2A), [MCP gateway](MCP-Gateway), [LLM gateway](LLM
 
 The v1 laptop signer (`tracekitd`) has its own adapters for any function, LangChain callbacks and MCP client sessions:
 [adapters](Adapters) (experimental; new agents use the frameworks above). The `contrib/` packages build on the v1
-path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/onchain/README.md),
-[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/proofpack/README.md) and
-[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/v1.6.0/contrib/query/README.md).
+path and are experimental too: [Causeway](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/causeway/README.md), [onchain transaction guards](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/onchain/README.md),
+[Stagehand](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/stagehand/README.md), [proof packs](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/proofpack/README.md) and
+[SQL over the ledger](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/query/README.md).

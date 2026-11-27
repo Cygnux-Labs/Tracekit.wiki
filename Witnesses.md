@@ -22,14 +22,14 @@ Signed with the same key as the records (over the canonical form without `sig`).
 | git repo without a remote | The signer's user on this machine | Same, locally | Root (A4) can rewrite it with the ledger. In system mode it protects against the agent's user (A1–A3); in dev mode the agent's user owns it and can rewrite it too. Not off-machine |
 | file | Whoever can write the file | Checkpoint lines | Anyone who can write the file; use storage the host cannot rewrite (WORM, another machine's mount) |
 | Rekor (experimental) | Sigstore's public log | Retains each signed checkpoint publicly and permanently | Append-only and not controlled by the host, but publishing reveals activity timing to everyone; off by default |
-| v1 witness log (HTTP, `https://` spec) | Whoever runs it | Every checkpoint in an append-only RFC 6962 Merkle log with signed tree heads | Nothing logged, without detection, for a reader that pins the witness key and keeps a `state=` file. Tracekit no longer ships this server: new deployments use the v2 C2SP witness below |
+| v1 witness log (HTTP, `https://` spec) | Whoever runs it | Every checkpoint in an append-only RFC 6962 Merkle log with signed tree heads | Nothing logged, without detection, for a reader that pins the witness key and keeps a `state=` file. Tracekit keeps its v1 server only until it is removed and doesn't support it for new deployments: use the v2 C2SP witness below |
 
 ## v1 witness logs
 
 `tracekit verify run.tkb --witness 'https://witness.example:8444#key=witness.pub&state=~/.tkw-sth.json'` still reads an
 existing v1 witness log: every entry needs an inclusion proof against a tree head signed by the pinned key, and with
-`state=` each new tree head must be consistent with the last one seen. The v1 witness server itself is gone; the v2
-signer's witness is a C2SP tlog-witness (below), and the compose stack ships one (docs/deploy-compose.md).
+`state=` each new tree head must be consistent with the last one seen. The v1 witness server is kept only until its removal and isn't
+for new deployments; the v2 signer's witness is a C2SP tlog-witness (below), and the compose stack ships one (docs/deploy-compose.md).
 
 ## Kinds
 
@@ -164,7 +164,7 @@ without the flag, and the dev signer uses it too; in system mode `--public-witne
 `no-witness` file in the dev data dir. Later inits keep the opt-out and say so; only an init with `--public-witness`
 turns the witness back on (`uninstall --purge` forgets it). A change reaches the dev signer when it next starts:
 `tracekit up --replace` restarts it, and `tracekit up --wait` then says what the running signer uses. A signer that
-sends a chosen `origin` (anything but its random default) to the public witness warns at start: the origin would tell
+sends a chosen `origin` (anything but its default) to the public witness warns at start: the origin would tell
 Cygnux whose log it is.
 
 - **First use.** The witness does not know a new log: it answers `404`, and the signer registers the log (its origin
@@ -172,9 +172,12 @@ Cygnux whose log it is.
   log register separately. Failures are retried like any witness failure. One key per origin, the first registered:
   a log with a new log key needs a new `origin` in signer.yaml.
 - **Origin squatting.** Registration is open and the first registration of an origin wins, so anyone can register an
-  origin before its log does, and that log is then refused (`409`). The default origin, `tracekit.local/<log id>`, is
-  unguessable before the log exists, so it cannot be taken first; a custom `origin` (such as `example.com/log`) can.
-  With a custom origin, register early or use your own witness.
+  origin before its log does, and that log is then refused (`409`). The default origin since 1.7.3,
+  `tracekit.local/k<SHA-256 of the log key>`, is named after the log key: the witness refuses it to any other key
+  (`403`), so it cannot be taken first, though it is no secret (the key is in every trust file). A log started before
+  1.7.3 keeps `tracekit.local/<log id>`, unguessable only until a bundle or trust file shows it. A custom `origin`
+  (such as `example.com/log`) can be taken first: register early or use your own witness. One key, one default origin:
+  a new log needs a new log key (`tracekit init` makes one).
 - **Expiry.** An origin that registered but was never cosigned within 24 hours, or not cosigned for 90 days, is
   deleted with its stored size. A returning log registers again on its next checkpoint (automatic), and the witness
   then holds nothing from before: its protection starts again from that checkpoint.

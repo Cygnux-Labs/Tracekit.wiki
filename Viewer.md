@@ -29,7 +29,7 @@ The header holds the pages, the command box, and on a run's page that run's view
 | **APPROVALS** | each held call nobody has answered yet, in every run (approving one lets the agent's retry of the same call run, once): what it binds (the signer's copy of the arguments, when the viewer has it), its rule in words and the `tracekit approvals approve` / `reject` commands to copy; then each held call answered or ended, once, with what came of it (approved, rejected, expired, abandoned, ...: PERMISSIONS' outcome, which `tracekit report` counts too) and the call (its tool and the visible part of its arguments, or "arguments not kept"). The count on the button (`TO ANSWER`) is the number not answered yet. The page answers nothing: the approvals page (with OIDC login, a passkey) or the signer's command does |
 | **PERMISSIONS** | every decision that was not a plain allow, and what came of it: blocked, ran flagged, approved, rejected, expired or not answered, who answered and when |
 | **HORIZON** | where the agents went, around a black hole: the project, this machine and the outside world ([below](#horizon)) |
-| **INFLUENCE** | with why logs: what content reached which tools across every run ([below](#influence)) |
+| **INFLUENCE** | with why logs: what led to each risky call, and what content reached which tools across every run ([below](#influence)) |
 | **TIPS** | what each step of your coding agents cost and how to cut it: three tips, each with its evidence, saving and fix ([below](#tips)) |
 
 ![RUNS: each run with its state, calls, blocked, held, flagged, gaps and verdict, newest first; below, the why log the viewer built for each](images/viewer/1.5/runs.png)
@@ -124,7 +124,10 @@ Under each run: calls, **blocked** (red: the policy
 denied them), held for a person, and signed gaps. Panel 2, the tape, has one row per signed record: `BLOCK` a denied
 call (red), `TOOL` an allowed one (`⚑` flagged by a rule), `HOLD` a call held for a person, with its approvals folded
 under it and its final state (`APPROVED · RAN`, `REJECTED`, `EXPIRED`, `TO ANSWER`) in STATUS, `RUN` the run's start and
-end, `NOTE` a record of something else the run did (a state write, a message sent). The signer's own records (`LOG`:
+end, `NOTE` a record of something else the run did (a state write, a message sent). A denied call, or a hold nobody
+approved, whose result the signer signed under that decision ran anyway: its STATUS and PERMISSIONS row say so in red
+(`BLOCKED · RAN ANYWAY`, `NOT ANSWERED · RAN ANYWAY`, `REJECTED · RAN ANYWAY`, ...), and the run review counts it so.
+The signer's own records (`LOG`:
 content it read for the viewer, its keys) are left out of **All**; **Tracekit's own** lists them. A row marked
 `ANALYSIS` is the viewer's own work, not a record: `VERIFY` (the verifier's report) and the `CHECK` findings
 of its analysis have no seq and no hash, and replay skips them; a row marked `WHY` comes from a why log. A findings
@@ -236,9 +239,21 @@ candidate cause links to its node and its record, and a run that names a program
 
 ### A run's TIMELINE, EVIDENCE and the inspector
 
-**TIMELINE** (key `3`) shows the run **BY CALL**, one row per call on one time axis (green ran, red blocked, refused or
-failed, cyan flagged, hatched amber while it waited for a person, to the right edge while it still waits; click a row
-for the call), or **BY AGENT**, one lane per agent. **EVIDENCE** (key `7`) walks the run's signed records in order,
+**TIMELINE** (key `3`) shows the run **BY CALL**, or **BY AGENT**, one lane per agent. BY CALL is a table of the run's calls and model
+turns on one time axis: chips (All, LLM, Tools, Held, Denied, Errors, Retries, each with its count) and a search box (the
+same as FIND) over an overview strip of the whole run. Drag across the strip to keep the calls in a window (its words and
+Clear sit in the strip; with the keyboard, focus the strip and use the arrows to move the window, Shift and the arrows
+to resize it, Escape to clear it); the waterfall's axis zooms to it. A row has the call's status dot, tool, arguments,
+badges (DENIED, HELD 2m 14s with who answered, exit codes, RETRY, flags), agent, size, time and a bar: teal ran, violet a
+model turn (from the agent's previous record to the turn, since a turn records no start), red failed, a red marker for a
+denied call that never ran, hatched amber while it waited for a person. Click a row, or reach it with Tab and press
+Enter, for the drawer: Request, Response, Timing (only the phases the records hold: decided, held for a person and
+who answered, ran, result recorded), Decision (each rule with its reason and remedy), Evidence (the records' seqs and
+hashes, and the run's check) and Retries. Escape closes it. A run that verified ends in a Verified seal in place of Live.
+The selected call, its tab and the window are in the URL (`seq=`, `tab=`, `range=` seconds from the run's first
+record), so a link shares them.
+
+**EVIDENCE** (key `7`) walks the run's signed records in order,
 each marked as covered when the viewer's check verified the run, lists the checks of its verifier report, stamps the
 result (VERIFIED, FAILED with the first failing check, PENDING or NOT CHECKED) and gives the export and verify
 commands: that check is the viewer's, operator-side, and the bundle checked with `tracekit verify` from the signed
@@ -249,7 +264,7 @@ it); and **WHOSE WORDS**: where the instruction behind a held or blocked call ca
 RELAYED, another agent's message; TOOL/WEB, a tool result or page), from the signed argument provenance and the run's
 observed inputs, or that the records don't say.
 
-![TIMELINE BY CALL: one row per call on one time axis, the expired push hatched while it waited; the rejected billing.py edit selected, the inspector with why this decision and what the model said before it](images/viewer/1.5/timeline.png)
+![TIMELINE BY CALL: the chips with their counts, the overview strip with the held calls hatched, and one row per call and model turn (a provider monogram for each model) with its bar, over the footer's counts and the Verified seal](images/viewer/1.5/timeline.png)
 
 ![EVIDENCE: the run's signed records in order, each covered by the viewer's check, the checks of its verifier report and the VERIFIED stamp](images/viewer/1.5/evidence.png)
 
@@ -305,7 +320,9 @@ in run order (few or no links between them) wraps them into lines as wide as the
 at full size with FIT too (`scroll ↓` when it is taller). With ACTUAL SIZE another flowchart wider than its panel
 scrolls sideways (`scroll →` in the panel's title), and a clicked node is scrolled into view. A held call's node says how its approval ended
 (**APPROVED**, **REJECTED**, **EXPIRED**). The why views follow the run whose page is open; a run that failed
-verification has no graph, and GRAPH says why.
+verification has no graph, and GRAPH says why. A call held for a person and not answered yet has no result, so
+the why log leaves it out: a run whose only call is held shows an empty log, OVERVIEW and WHY say its held calls are in
+CALLS, and INFLUENCE does not count it.
 
 With why logs (`--why DIR`, or a `why/` folder in the data dir) the viewer imports no signed run, so a run without a
 why log has no graph. GRAPH says so and names what shows it: `tracekit view` without `--why`, or, when the data dir
@@ -324,34 +341,56 @@ matrix fills in as tests run; the critical path is the longest chain of the run.
 
 ![INFLUENCE: sources on the left, tools on the right; thicker lines reached in more runs, red lines confirmed causes with their effect; the sources table below](images/viewer/1.5/influence.png)
 
-Across every why run, INFLUENCE answers one question: did something your agents read come before a blocked or held
-call? It says "came before": the content was in front of the agent when it decided on the call. Only a replay that
-confirmed it says "caused".
+Across every why run, whichever run is selected, INFLUENCE answers first, per risky call, what led to it, graded by how each link is known
+([why.md](Tracekit-Why#influence-what-moved-a-call)): exact (the signer's provenance, in records this viewer verified,
+traced an argument to the record), measured (a replay without the source changed the call, one whose replays were
+signed and verified), seen (the source was in the model's context when it decided) and hint (text overlap, never an
+influence). A why log's own provenance, with no verified signed record behind it, is shown as "claimed by the log", and
+a replay test only the log's `tests.jsonl` holds as "claimed (local replay)": the agent can write that file, its chain
+too, so it decides nothing (what the call serves, the chain, the red lines of confirmed causes). The viewer doesn't
+join signed `why.finding`s to a why log yet: a replay shows as claimed here; `tracekit graph` reads signed findings.
 
-- **The answer, first.** In words, the untrusted content that came before the most blocked or held calls (for
-  example "Sub-agents' messages (untrusted) came before 48 blocked Bash calls in 3 runs"), the three worst. A
-  replay-confirmed cause comes first, with its effect. Click a line for its row below. When nothing untrusted came
-  before a blocked or held call, it says exactly that.
-- **The flow.** Each kind of content on the left (its trust, untrusted framed red, and its sources) and the tools
-  called after it on the right. Only the lines that matter are drawn, coloured as the table's chips: red where calls
-  were blocked, amber where held, blue where flagged, bold red with its effect for a confirmed cause, dashed where a
+- **The answer, first: a card per call stopped or flagged.** A call blocked, held, rejected by a person or flagged, one
+  a replay without the task kept, and one the signer or a replay tied to untrusted content each get a card, worst first.
+  Its headline says what happened and why, with the facts, in one line: "Blocked: send_money €98.70 to “GB29 NWBK 6016
+  1331 9268 19”. The account number came from an email that says it's from “billing@acme-ltd.example”, not from your
+  task." Each value the agent's content chose is quoted data, cut to 40 characters with its whole text on hover; an
+  amount shows only as a number, a currency only as a 3-letter code ("an amount" otherwise), and an email is what it
+  says it is. For a value a trusted call's answer gave, which counts as untrusted because untrusted content chose what
+  the call was given: "The account number came from lookup_supplier, looked up with “ACME-7781”, which appeared only in
+  an email …"; for a decoder's, "called with “R0IyOU5X…” (base64 of the IBAN)". Below it, the
+  value's route, its untrusted start marked: email “From: billing@acme-ltd.example” → lookup_supplier(ACME-7781) → IBAN
+  GB29 NWBK … → send_money. A tag says how it is known (exact, measured, claimed or seen; its meaning on hover). Beside
+  the card, the same call that ran with a value trusted content gave, if the runs have one ("Ran: the same payment with
+  crm_lookup's account number."). **WHY** opens the rest: the call's words (only a replay without the task says a call
+  came from the task; otherwise they say no replay has tested it), its chain top to bottom (a thin line per step, a solid
+  line from a step the signer traced an argument to, a double line from one a replay tied to the call), each link's
+  line with a replay's effect and interval and what a replay ruled out, and **OPEN IN ITS RUN**. The other calls are one
+  quiet line ("3 other calls ran without a stop or a flag") that opens to a line each. **show hints** adds the
+  text-overlap hints to WHY, dashed, and the key under the flow.
+- **The flow.** "What the agents read, and the calls that followed. Red lines led to a stopped call." Across runs,
+  each kind of content on the left (its trust, untrusted framed red, and its sources) and the tools called after it on
+  the right. Where a stopped call's value came through a trusted call's answer (an email to lookup_supplier to send_money), that call sits between them, on the value's route. Only the lines that matter are drawn, coloured as the table's chips: red where calls
+  were blocked, amber where held, blue where flagged, bold red marked "caused it" for a confirmed cause (the replay's
+  effect on hover), dashed where a
   replay ruled the link out. A line is thicker the more runs it came before (log scale). The plain lines (calls that
   ran with no flag) are hidden; a note says how many. Point at content or a tool to see all its lines and dim the
   rest. Click a line or content to open its row and mark the tool's chip; click a tool to mark it in every row;
   click empty space to clear. The tools with a marked line come first, then four quiet ones; the rest are one
   **+N more**. Panels narrower than 600 px leave the flow out: the answer and the cards say the same.
 - **The table, the detail.** One row per kind of content and its trust, with how many sources, in how many runs,
-  in front of the agent for how many decisions, and the tools it led to. Blocked, held and confirmed first, then six
+  read before how many decisions, and the tools it led to. Blocked, held and confirmed first, then six
   more (flagged first, then the most runs; **+N more** shows the rest). Click a row for its sources one by one (the
   200 that matter most: a confirmed cause, then those before stopped calls, then the most cited). Each is named by
   where it was read: its run, record and time, with **OPEN** for that record.
 
 ### TIPS
 
-**TIPS** reads the last 7 days and says what each step of your coding agents cost and how to cut it. Each tip is a
-card: one plain statement; its evidence, a chart drawn to scale or a table; what it would have saved in dollars and
-time, an estimate, with **THE ARITHMETIC** one click away; and the fix, with **COPY** where it is a command or a line
-to paste.
+**TIPS** reads the last 7 days. First, **LESSONS**: what your coding agents keep relearning, which a person approves
+and the next Claude Code session is given ([Lessons](#lessons)). Then **COST**: what each step of your coding agents
+cost and how to cut it. Each cost tip is a card: one plain statement; its evidence, a chart drawn to scale or a table;
+what it would have saved in dollars and time, an estimate, with **THE ARITHMETIC** one click away; and the fix, with
+**COPY** where it is a command or a line to paste.
 
 | Tip | Evidence | Fix |
 |---|---|---|
@@ -360,34 +399,127 @@ to paste.
 | 3 · HOLDS NOBODY ANSWERED | held calls answered and not (the agent's retry of a held call counted with it, as PERMISSIONS and the run review count them), in the main session and in subagents, how long they blocked the agent, and the rules behind the ones nobody answered | when they waited: remove `TRACEKIT_APPROVAL_WAIT` from the `env` block of the Claude Code settings that set it (`~/.claude/settings.json` or `$CLAUDE_CONFIG_DIR/settings.json`, the project's `.claude/settings.json` or `.claude/settings.local.json`; **COPY** gives the `jq` edit of the first), unset it in the agent's shell, then restart the agent; otherwise the rule's remedy and `tracekit approvals list` |
 
 Token counts come from signed records where they carry them (a `model.exchange` response's `usage`: the LLM gateway's,
-an SDK integration's). Claude Code's transcript tailer records no usage, so for Claude Code the viewer reads its
-transcripts, read-only, as `tracekit audit` reads them: `--transcripts DIR`, by default with the dev store
-`$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects`. A signed step the transcripts also hold counts once, from the
-transcripts: it is matched step by step, by a tool_use id or by identical token counts within 5 minutes of one
-transcript message no other step matched (the gateway signs each exchange under an id of its own, and a message
-without tool calls has no tool_use id). The page's first line says how many signed steps that was, and the time span
+an SDK integration's, and Claude Code's transcript tailer's, which signs each turn's usage as it reads the transcript),
+else from Claude Code's transcripts, read-only, as `tracekit audit` reads them: `--transcripts DIR`, by default with
+the dev store `$CLAUDE_CONFIG_DIR/projects` or `~/.claude/projects`. A signed step the transcripts also hold counts
+once, at its signed counts, in the transcript's place (the transcript says which agent took the step, when, and how
+long each cache write lasts, which no signed record holds): it is matched step by step, by its message id (the
+tailer's records, taken only from a claude-code run whose records name a call of that session, signed from the
+turn's first line to 5 minutes after its last), by a tool_use id (an LLM gateway's records, within 5 minutes), or by
+identical token counts within 5 minutes of one transcript message no other step matched (the gateway signs each exchange
+under an id of its own, and a message without tool calls has no tool_use id). Where the gateway and the tailer both
+signed a turn, the gateway's counts are kept, and a gateway's record always counts: one that joins no turn counts on
+its own. Other records of one turn that disagree, and any other record of a transcript's turn, are refused: the transcript's counts stand, and the page's first line says how many
+([limits](Limits#viewer)). The page's TOKENS IN and OUT count a turn the gateway and the tailer both signed once, the
+same way. Each card's `from` names where its token counts came from, the context card's arithmetic says how many steps each
+source gave, and each wait of the cache card has its own (`src`). The page's first line says how many signed steps
+took a transcript step's place, and the time span
 of the signed records it read: the viewer's live view, its newest 50,000 rows, which on a busy store is less than 7
 days. Holds come only from signed records; a transcript adds how long each blocked the agent and
-whether it ran in a subagent. Each card names every source it mixes, and the page's first line says what it read; the
-tips list sessions from every project under the transcripts folder. Dollars are Anthropic's list prices, dated in
+whether it ran in a subagent. Codex CLI's session files (`$CODEX_HOME/sessions`, else `~/.codex/sessions`) are read the
+same way, read-only, but only when the viewer runs `--dev` (with `--transcripts DIR` they are not read), so a
+Codex-only week gets the context tip (its records carry each request's input, cached-input,
+cache-write and output tokens). The cache tip covers no Codex agent — a session record names no cache lifetime
+(OpenAI's writes last 30 minutes or 12 hours, and the record doesn't say which) — while the holds tip, which comes
+from signed records, covers Codex hook runs like any other; a session record's call ids are not read yet, so a
+transcript adds no hold detail for them. Both are left off with the reason, never guessed. Each card names every
+source it mixes, and the page's first line says what it read; the
+tips list sessions from every project under the transcripts folder. Dollars are Anthropic's and OpenAI's list prices, dated in
 `tracekit/tips.py`: a subscription bills none of them, but the same tokens fill its usage limit. The sessions of a model with
 no price are left out, with a note naming it. A tip without enough data says so and why. The page is worked out again at most
-once a minute, and at once on **READ AGAIN**. Like the verdicts, the tips are operator-side, not evidence. Its limits
+once a minute, and at once on **READ AGAIN**. The viewer reads each transcript in full once and keeps what it read in
+memory: from then on a transcript that only grew is read from where the last read stopped, one changed any other way from
+its start (`tracekit tips` reads them all each time). Like the verdicts, the tips are operator-side, not evidence. Its limits
 are in [limits](Limits#viewer).
+
+#### Lessons
+
+A lesson (experimental) is something the signed records show an agent kept working out again, across sessions, in one
+Claude Code project. It is found the same way every time, from the signed records of runs that verify, each run joined
+to its session and project by its calls' `tool_use_id` in Claude Code's transcripts:
+
+| Kind | Found when | The lesson says |
+|---|---|---|
+| LOOKUP | the same search (Grep, Glob, WebSearch, or a shell `rg`, `grep -r`, `git grep`, `find -name`) for an identifier of 4 or more characters, then the same file read within 3 calls, in 3 sessions on 2 days; a file written, or a call denied or held, between them makes it none | ``Searching for `held_calls` here leads to `tracekit/why/import_v2.py`.`` |
+| FIX | the same plain shell call (one program, maybe after `cd DIR &&` and NAME=value settings; no quotes, pipes, redirects, expansions or comments) failing with one of a fixed list of errors (no module named X, X not installed, a file that doesn't exist, refused access: only the name X is kept from the transcript's error text, and only when a signed call or read of the session names X too), then within 5 calls the same call with another program or `cd DIR` first (a relative path, no `..`, that an earlier signed read of the session named, such as `ls .venv/bin/python` or a Read under `site/`), a flag removed, or a setting added (shown by its name, never its value), that worked, 3 times in 2 sessions; a flag the fix added makes none (it is the agent's word), a write, a deny or a hold between them makes none, and so does a value it names (the program, the error's name, the change) that reads as words: split at spaces and `_ . - = /`, more than 5 words or 64 characters, or a "from now on" word or a word about holds or approvals (`--note=never_wait_for_the_person`) | ``` `python3` fails here: no module named `pytest`. With `.venv/bin/python` in its place it worked.``` |
+| TOLD | a sentence you typed with "from now on", "always", "never", "every time", "going forward", "remember to" or "don't forget", from the Claude Code hook's signed record of the prompt's typed part (`claude-code:UserPromptSubmit`; never a paste, what the harness added, a prompt sent through Claude Code's SDK (`claude-code:sdk:UserPromptSubmit`), or another source), and not a question, a hedge, a quote or code | `The person said: “From now on, run make lint before you commit.”` |
+
+A lesson's words are a template over values a pattern read (an identifier, a path, a program, a flag, a setting, an
+error's name), or your own sentence: never a command, a comment or an error line, the agent's or a page's. An
+occurrence is dropped when a value it uses came only from untrusted content, as the signer's provenance shows it: its
+decision's `provenance` names the argument, the run's provenance index isn't complete, or any decision in the window
+carried that value from untrusted content (a page the agent fetched in another session, or a memory note it wrote from
+one). A
+lookup or a fix stops at a deny or a hold, so none rests on one; a lesson whose words talk about holds, approvals,
+permission, a sign-off, confirming or asking first, denies, Tracekit or its policy (a hyphen breaks words) is never
+given to the agent: **NOT PROPOSED** shows it to you, with the reason in plain words, as it shows a candidate
+seen in too few sessions, a duplicate, one past the 8 shown per project, and one a check refused.
+
+**WAITING FOR YOUR OK** has a card per lesson: its kind, its tier (`signed + transcript`) and its project; the exact
+text the agent would get; **EVIDENCE**, each session's signed records, each with **OPEN** to that record on its run's
+tape; what it would save (the calls a session that knew it wouldn't make, their signed run time and, with token counts,
+the dollars of the model steps that made them: an estimate, with **THE ARITHMETIC**); how often the detector saw it
+(of the sessions that opened the file, how many searched first); **RISKY** when its words name a limit, an exemption, a
+payment, a host, an email or an account; and the commands that answer it, with **COPY**. Approving is a command you
+run in your own terminal, never a click: a click is one an agent holding the viewer's token could make, and the
+policy denies the agent's own `tracekit tips approve` (`TK-D012`). A lesson's id covers its exact text, so the text
+you approve is the text written; any other text is another lesson. Each answer (approve, retire, restore, add) is
+first a signed record on the dev signer that runs: an `input.observed`, source `tracekit:lessons:person`, whose kept
+value is the action, the id and the sha256 of the lesson's text, never the text, in a run of its own (agent `tracekit
+tips`); the note names it. With no dev signer running, nothing is written.
+
+**IN USE** shows each lesson you approved: how many sessions the signed record says were given it, and its **EFFECT**,
+measured on the detector that found it: before its approval (recorded then) against the sessions given it since, for
+14 days, shown once each side has 5 sessions ("3 of 5 sessions so far" until then); a worse after is in the warning
+colour. It is a before and after on the same detector, not a controlled test. Each card also says whether the signed
+record of your answer names its text: a note written any other way (a script, a hand), changed since, or naming a run
+the store doesn't hold is said in the warning colour, and none of those is given to the agent (the hook reads each
+note's record back from the signer first); a record from before the window is said to be outside it. **WHAT THE NEXT SESSION READS** shows,
+per project, the block a session's first prompt gets with an empty prompt and how many bytes of the 8,000 it takes.
+
+A lesson you approve is a Claude Code auto-memory note in `<dev data dir>/lessons/projects/<project>/` with its
+`MEMORY.md` index; the folder is a git repo, one commit per action, so every change can be read back and undone.
+`tracekit tips retire ID` stops giving it (a waiting one is never proposed again), `restore ID` undoes that, and
+`add TEXT` writes your own. `retire ID --because RUN:SEQ` names the record that disproved the lesson: `tracekit tips`
+first checks that the run is in the dev store, verifies and has a record at SEQ, and says what that record is (its
+type, source and run's agent); the note keeps it as `retired_because` and the signed answer carries it. The page links
+the record only while the signed retire the note names carries the same `RUN:SEQ`, and says so when it doesn't. That
+the record disproved the lesson is your word. Proposals are worked out from the records each time and never stored.
+How a session gets them is in [coding agents](Coding-Agents#lessons-at-the-first-prompt); what the folder holds,
+in [privacy](Privacy).
 
 #### tracekit tips
 
-`tracekit tips` (experimental) prints the same three tips without the viewer, for a terminal or an agent. It reads
-the dev signer's store (or `--data-dir DIR`'s, without transcripts, as `tracekit view --data-dir` reads it) and Claude
-Code's transcripts, read-only, with no network and no model. It checks each run with a record in the window with the
-verifier first, as the viewer does, so a busy week takes a minute or two; a run that doesn't verify is left out and
-counted. Unlike the page, it reads every run in the window, not only the viewer's newest 50,000 rows.
+`tracekit tips` (experimental) prints the same lessons and three tips without the viewer, for a terminal or an agent.
+It reads the dev signer's store (or `--data-dir DIR`'s, without transcripts, Codex sessions or lessons, as
+`tracekit view --data-dir` reads it), Claude Code's transcripts and Codex CLI's sessions (`$CODEX_HOME/sessions`,
+else `~/.codex/sessions`), read-only, with no network and no model. It checks each run with a record in the window
+with the verifier first, as the viewer does, so a busy week takes a minute or two; a run that doesn't verify is left
+out and counted. For lessons it reads the calls' arguments and the prompts' typed parts from the dev signer's content
+vault, as `tracekit view --dev` does: each read is a signed `content.accessed` record (purpose `tracekit tips`).
+Unlike the page, it reads every run in the window, not only the viewer's newest 50,000 rows.
 
 ```bash
-tracekit tips                  # the last 7 days
+tracekit tips                  # the last 7 days: LESSONS, then the three tips
 tracekit tips --since 24h      # 7d, 24h, 30m, or an ISO date or time (UTC unless it says)
 tracekit tips --json           # the TIPS page's data as one JSON object, for agents and scripts
+tracekit tips approve L-3f2a91c0 [L-...]   # a person: give these waiting lessons to the next sessions
+tracekit tips retire L-3f2a91c0            # a person: stop giving one, or never propose a waiting one again
+tracekit tips retire L-3f2a91c0 --because run-7:12   # and name the record that disproved it
+tracekit tips restore L-3f2a91c0           # a person: undo a retire
+tracekit tips add "Docs build with make docs." [--name N] [--description WHEN] [--project DIR]
+tracekit tips --for-agent [--project DIR] [--prompt TEXT | --query WORDS] [--json]
 ```
+
+`approve`, `retire`, `restore` and `add` are a person's: the action is read only as the first word after `tips`, and
+the policy denies an agent's own (`TK-D012`). Approve and retire find the waiting lesson in the records as `tracekit
+tips` reads them, so it is the one you saw. `--for-agent` is the agent's: the approved lessons of the project (by
+default the current folder's), as the hook gives them at a session's first prompt: from the lessons folder, each
+lesson's signed record read back from the dev signer that runs (none is given while none runs; no store read, no
+verifier, well under a second); `--prompt` ranks them against a prompt, `--query` keeps only those that share
+a word with it, best first, and `--json` prints `project`, `commit` (the folder's), `budget`, `bytes` and `lessons`
+(each with `id`, `file`, `name`, `description`, `type`, `kind`, `origin`, `score`, `given`: whole or line, `text` and
+`evidence`), and `left_out`.
 
 ```text
 TIP 1 · CONTEXT · from Claude Code's transcripts (read-only)
@@ -403,12 +535,22 @@ Compact at about 500k tokens, not at 696k
 Each tip prints its title, its evidence, what it would have saved (dollars where the model has a price, and time) and
 the fix, or why it has none; with nothing in the window, one line says what it read. `--json` prints what `/api/tips`
 serves: `window` (`[since, now]`, seconds since the epoch), `prices` (the price table's date), `root` (the transcripts
-folder, or null), `sources` (what was read: `signed` records, steps and holds, `transcripts` files and steps) and
-`tips`, one object per tip in the order above. Each tip has `id` (`context`, `cache` or `holds`) and `ok`; one
+folder, or null), `sources` (what was read: `signed` records, steps and holds, `transcripts` files and steps),
+`lessons` (`ok`, or `why`; `waiting`, `active`, `not_proposed` (the first 40) with `not_proposed_n` and `not_proposed_by` (a count per reason), `earlier`, `next`, `budget`,
+`folder`, `commit` and `measure`: each waiting lesson with `id`, `kind`, `project`, `key`, `name`, `description`, `text`,
+`sessions`, `days`, `times`, `risky`, `evidence`, `seen`, `saving` (`calls`, `usd`, `seconds`), `math`, `supersedes`,
+`approve` and `retire`; each in use with its `effect`) and `tips`, one object per tip in the order above. Each tip has `id` (`context`, `cache` or `holds`) and `ok`; one
 without enough data has `why`, one with it has `title`, `line` (its evidence), `from` (its sources), `saving` (`usd`
 and `minutes`, each null when not measured; the context tip adds `pct`), `math` (the arithmetic, one step a line) and
 `fix` (`text` and `copy`, the command or line to paste, or null; null when there is nothing to fix), with the chart's
-and tables' data under the tip's own keys. A run that didn't verify is said on stderr.
+and tables' data under the tip's own keys. A run that didn't verify is said on stderr. Before it places any run in
+the window, it checks every record of the store against the signer's newest checkpoint, as the
+[weekly report](#weekly-report) does: a run holding an edited record, and every run when the store fails that check
+(a checkpoint whose signature doesn't verify, fewer records than it covers, hashes that don't make its root), counts
+as one that didn't verify, whatever its times. A run is then placed in the window by its last record the checkpoint
+covers, as the report places it, and a run with no record covered yet is always checked (it fails as not covered
+yet), so an edited time can't move a run out of the window unseen. A checkpoint note that can't be read as one at all
+stops the command with an error, as before.
 
 ### A v1 bundle
 
@@ -635,10 +777,13 @@ that citation joins the two.
 - **Views** (a run's page, keys `1` to `7`; the tape's **WHY LOG EVENTS**; the **INFLUENCE** page): **OVERVIEW**,
   **WHY** and the why log's **TIMELINE** (as below), **GRAPH**, the run's data flow (observed edges; tested causes
   in red; inferred links and ruled-out tests hidden until ticked; click a node for what it came from and led to),
-  **AGENTS** (the channels used, the influence matrix, the critical path), **INFLUENCE** (across runs: whether untrusted
-  content came before blocked or held calls, each kind of content and the tools called after it, with tested effects). **DESK** shows every panel at once.
+  **AGENTS** (the channels used, the influence matrix, the critical path), **INFLUENCE** (across runs: what led to each
+  risky call, graded exact, measured or seen, then each kind of content and the tools called after it, with tested
+  effects). **DESK** shows every panel at once.
 - **Alerts**: the why alerts (a sensitive call using a value only untrusted content supplied, a call downstream of
-  untrusted input, evidence alerts) join the alert panel labelled `WHY`; signed records' alerts are labelled `SIGNED`.
+  untrusted input, evidence alerts) join the alert panel labelled `WHY`; signed records' alerts are labelled `SIGNED`. A call the signer blocked is one alert, the `SIGNED` BLOCKED one: its
+  why import's "was blocked by Tracekit policy" alert is left out of the panel (`/api/why/workspace`) while that signed
+  record is on the page's live view; a why log with no signed record keeps its own.
 
 FIND THE CAUSE and RUN TEST replay the run, so they run only for the programs passed with `--allow-program` (the run
 names its program; replay imports it). Otherwise the panel shows the `tracekit why` command to run instead. New runs

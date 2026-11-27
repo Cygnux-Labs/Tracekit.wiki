@@ -4,6 +4,7 @@
 
 - [Quickstart: the v2 signer](Quickstart)
 - [Quickstarts](Quickstarts)
+- [Spending limits and receipts for any agent](Quickstarts-Agent-Spending)
 - [Quickstart: Claude Agent SDK](Quickstarts-Claude-Agent-SDK)
 - [Quickstart: Claude Code](Quickstarts-Claude-Code)
 - [Quickstart: a custom agent](Quickstarts-Custom)
@@ -39,6 +40,7 @@
 
 - [Integrations](Integrations)
 - [Adapters](Adapters)
+- [Signer API reference](Api)
 - [OpenTelemetry](OpenTelemetry)
 - [Remote clients](Remote-Ingest)
 - [Kubernetes agent-sandbox](Integrations-Agent-Sandbox)
@@ -56,7 +58,9 @@
 - [Google ADK](Integrations-Google-ADK)
 - [Haystack](Integrations-Haystack)
 - [Hermes Agent](Integrations-Hermes)
+- [Inspect AI](Integrations-Inspect-AI)
 - [LangChain v1](Integrations-LangChain)
+- [LangSmith Tool Gateway](Integrations-Langsmith-Tool-Gateway)
 - [LiteLLM](Integrations-LiteLLM)
 - [LlamaIndex](Integrations-LlamaIndex)
 - [MCP client](Integrations-MCP)
@@ -73,6 +77,7 @@
 
 **Policy and approvals**
 
+- [Your own policy](Policy-Guide)
 - [Policy reference](Policy)
 - [Approvals](Approvals)
 - [Intent grants: approve costly payments once, with limits](Intent-Grants)
@@ -150,6 +155,7 @@
 - [Demos](Demos)
 - [Agent approvers within bounds](Demos-Agent-Approvers)
 - [A production bucket](Demos-Cloud-Storage)
+- [A production database](Demos-Codex-Database)
 - [Completeness and tamper evidence](Demos-Completeness)
 - [Detection and containment](Demos-Containment)
 - [Network coverage: an egress observer](Demos-Egress)

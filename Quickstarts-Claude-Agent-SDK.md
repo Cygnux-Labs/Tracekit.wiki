@@ -63,10 +63,12 @@ run = client.register_run({"agent": {"name": "my-agent"}})
 options = ClaudeAgentOptions(hooks=tracekit_hooks(client, run))
 async for message in query(prompt="Use the Bash tool to list the files here.", options=options):
     ...
+client.close_run({"run_id": run["run_id"], "run_token": run["run_token"]})
 ```
 
 The example runs a mock CLI (`transport=`) so it needs no `claude` binary and no API key. An ask holds the call inside
-the PreToolUse hook for up to nine minutes; SessionEnd closes the run.
+the PreToolUse hook for up to nine minutes. Close the run after the message loop: the CLI sends the hooks no
+SessionEnd ([limits](Limits)).
 
 The no-key example at the top of this page wires it this way, with an approval.
 
@@ -96,6 +98,8 @@ quickstart](Quickstart#export-and-verify-by-hand) explains every line.
   come from another account: [system mode](Quickstart#system-mode-linux-macos-experimental).
 - **Witnesses** cosign the signer's checkpoints from another host, so a rolled-back or forked log shows:
   [witnesses](Witnesses). Pin them in the trust config and the report reads `Assurance: witnessed`.
-- **Your own policy**: the dev signer uses the coding pack plus two demo rules (`tracekit/policy2/packs/dev.yaml`); a
-  configured signer takes `policy:` in `signer.yaml`.
+- **Your own policy**: the dev signer runs `tracekit/policy2/packs/dev.yaml` (the coding, browser, data, network,
+  cloud, comms and core packs, two demo rules, unmapped tools flagged) and can't take another. To run yours, start
+  `tracekit signer serve --config signer.yaml` with `policy:` set and point the agent at it with `TRACEKIT_SIGNER`:
+  [run your own policy on your machine](Policy-Guide#run-your-own-policy-on-your-machine).
 - **Reference**: [the Claude Agent SDK integration](Integrations-Claude-Agent-SDK), with every option and what it doesn't cover.
