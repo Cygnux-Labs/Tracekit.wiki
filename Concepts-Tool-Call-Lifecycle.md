@@ -147,9 +147,9 @@ with a different payload is a `conflict`.
 ## Reference
 
 [Architecture](Architecture) · [quickstart](Quickstart) · the signer:
-[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/service.py), the writer:
-[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/pipeline.py), the RPC contract:
-[`tracekit/signer/rpc_schema.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/rpc_schema.py)
+[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/tracekit/signer/service.py), the writer:
+[`tracekit/signer/pipeline.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/tracekit/signer/pipeline.py), the RPC contract:
+[`tracekit/signer/rpc_schema.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/tracekit/signer/rpc_schema.py)
 
 ---
 

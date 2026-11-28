@@ -58,7 +58,7 @@ experimental.
 | The signer outside a Kubernetes agent-sandbox `Sandbox` (tested end to end on a kind cluster with agent-sandbox v1.0.7; not with a gVisor or Kata RuntimeClass) | [agent-sandbox](Integrations-Agent-Sandbox) |
 | System mode on macOS (`--experimental-macos`) | [platforms](Portability) |
 | Harness binding and the transcript tailer | [quickstart](Quickstart#system-mode-linux-macos-experimental) |
-| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/plugin/README.md) |
+| The Claude Code plugin (`plugin/`): the v2 Claude Code hooks through Claude Code's plugin system (its hook script is tested against the dev signer; loading inside a live Claude Code isn't) | [plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/plugin/README.md) |
 | The sandbox-runtime decider (`tracekit srt-decider`; tested against a stand-in that speaks srt-proxy's decider protocol, not a released srt-proxy) | [sandbox-runtime](Integrations-Sandbox-Runtime) |
 | Codex CLI, Cursor, Gemini CLI and OpenCode 1.x hooks (checked against recorded hook payloads, OpenCode's written in its documented shape, not the live tools) | [coding agents](Coding-Agents) |
 | GitHub Copilot CLI hooks (1.0.107 or later; run in live Copilot CLI 1.0.107 sessions on Linux with the one model the test plan offered, the tools Copilot gives other models mapped from its bundle; not on Windows, in the VS Code agent or the cloud agent) | [coding agents](Coding-Agents) |
@@ -84,6 +84,6 @@ experimental.
 | The LiteLLM guardrail for LiteLLM's MCP gateway (tested against LiteLLM's guardrail interface as its source defines it, not a running proxy) | [LiteLLM](Integrations-LiteLLM) |
 | Docker's MCP Gateway as an upstream of the MCP gateway (tested against a stand-in for `docker mcp gateway run`, not Docker's gateway itself) | [Docker MCP Gateway](Integrations-Docker-MCP-Gateway) |
 | LangSmith's Tool Gateway as an upstream of the MCP gateway (tested against a stand-in kit endpoint, not LangSmith's gateway) | [LangSmith Tool Gateway](Integrations-Langsmith-Tool-Gateway) |
-| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
-| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.0/contrib) |
+| The TypeScript SDK client and its Vercel AI SDK integration (`@cygnuxlabs/tracekit` on npm) | [TypeScript SDK](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/sdk/typescript/README.md), [Vercel AI SDK](Integrations-Vercel-AI) |
+| `contrib/` packages | [contrib](https://github.com/Cygnux-Labs/Tracekit/tree/v1.8.1/contrib) |
 | The v1 signer path: `tracekitd`, `tracekit init` without `--v2`, `tracekit observe`, v1 adapters. Verifying v1 bundles stays stable. | [coding agents](Coding-Agents), [signing](Signing) |

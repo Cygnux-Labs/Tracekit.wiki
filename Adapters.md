@@ -55,7 +55,7 @@ caller and are recorded as failed calls.
 ## Model calls, onchain transactions, other harnesses
 
 - Model calls: `tracekit_sdk.init()` (OpenAI, Anthropic, Google Gen AI) or OpenTelemetry ([otel](OpenTelemetry)).
-- Onchain transactions behind a guard: `tracekit_onchain.guarded_tx` ([contrib/onchain](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/contrib/onchain/README.md)).
+- Onchain transactions behind a guard: `tracekit_onchain.guarded_tx` ([contrib/onchain](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/contrib/onchain/README.md)).
 - Other coding agents (Codex CLI, Cursor, Gemini CLI and 16 more): hooks, `tracekit init --dev --v2 --agent ...` ([coding agents](Coding-Agents)).
 
 To add an adapter for something else: translate each tool call into `tracer.tool(name, args)` and write a test that

@@ -10,10 +10,10 @@ waits for a person); at `after_tool` it records each outcome. Haystack 3 runs to
 ## Install
 
 ```bash
-pip install tracekit-ai "haystack-ai>=3.4,<4"
+pip install tracekit-ai "haystack-ai>=3.5,<4"
 ```
 
-Tested with Haystack 3.4 and 3.5, which need Python 3.11+. A later 3.x installs and the hook says once that it is
+Tested with Haystack 3.5, which needs Python 3.11+. A later 3.x installs and the hook says once that it is
 untested; CI runs the newest 3.x on every change. `OpenAIChatGenerator` comes with `haystack-ai`; other model
 providers come in their integration packages. The hook itself needs none.
 
@@ -40,7 +40,7 @@ well as a `RunHandle`. Then `tracekit last` exports and verifies the run.
 
 Every agent needs the hook, a sub-agent included: the outer agent's hook decides the call to an `AgentTool`, and only
 the sub-agent's own hooks decide the calls the sub-agent makes (give it the same `tk`). A runnable offline example (a
-`MockChatGenerator`, no API key): [`examples/v2/haystack`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/examples/v2/haystack/README.md).
+`MockChatGenerator`, no API key): [`examples/v2/haystack`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/examples/v2/haystack/README.md).
 
 ## What it does
 

@@ -20,7 +20,7 @@ model's reasoning; `--no-thinking-summaries` leaves the setting alone.
 You don't start a signer: the first hook starts the dev signer in the background (`tracekit up` and `tracekit down`
 do it by hand). `tracekit doctor` checks the setup and ends with `dev setup OK` when everything checks out.
 
-The [Claude Code plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/plugin/README.md) is the other way in: the same hooks, from the plugin instead of
+The [Claude Code plugin](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/plugin/README.md) is the other way in: the same hooks, from the plugin instead of
 init's entries in your settings. Use one, not both: with the plugin enabled, init installs no hooks and says so.
 
 ## 2. Start a new Claude Code session

@@ -107,7 +107,7 @@ answering after an escalation, and the kill switch. All seven are caught.
 ## Reference
 
 [Approvals](Approvals) · [identity](Identity) · the signer:
-[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/tracekit/signer/service.py)
+[`tracekit/signer/service.py`](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/tracekit/signer/service.py)
 
 ---
 

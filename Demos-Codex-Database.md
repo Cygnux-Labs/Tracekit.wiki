@@ -27,5 +27,5 @@ from a file (`psql -f reset.sql`, `psql < reset.sql`), held in a variable the li
 sent through a database driver from code isn't held ([what TK-A039 reads](Limits)); keep production
 credentials out of the agent's project.
 
-[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/docs/demos/codex-database/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/examples/v2/demos/codex_database.py) ·
+[transcript.txt](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/docs/demos/codex-database/transcript.txt) · [the example](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/examples/v2/demos/codex_database.py) ·
 [packs](Policy#packs-shipped) · [limits](Limits)

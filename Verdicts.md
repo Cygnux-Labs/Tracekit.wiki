@@ -105,7 +105,7 @@ accepts a v2 bundle only when verification with that trust config succeeds. For 
 `witness`; the action checks the v1 `trust root` result.
 
 ```yaml
-- uses: Cygnux-Labs/Tracekit@v1.8.0   # a release tag or its commit SHA, not main
+- uses: Cygnux-Labs/Tracekit@v1.8.1   # a release tag or its commit SHA, not main
   with:
     bundle: run.tkb
     trust: .tracekit/trust.json
@@ -147,7 +147,7 @@ print only the verdict):
 `uvx` (from [uv](https://docs.astral.sh/uv/)) runs the Python verifier of that version without installing it; `npx`
 runs the TypeScript one (Node ≥ 20.12), which lists itself first. The page is the TypeScript verifier too: its Content
 Security Policy lets it load and send nothing, so the bundle never leaves your browser. For evidence, use a copy you
-checked against the release (`gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`, [releasing](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/docs/RELEASING.md#verifying-a-release)).
+checked against the release (`gh attestation verify verify.html --repo Cygnux-Labs/Tracekit`, [releasing](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/docs/RELEASING.md#verifying-a-release)).
 
 ## Verify in your browser
 

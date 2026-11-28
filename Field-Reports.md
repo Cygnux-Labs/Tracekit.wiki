@@ -20,7 +20,7 @@ tracekit report --share --since 7d     # the week's counts, to post
 `tracekit report` does ([weekly report](Viewer#weekly-report)) and prints its counts alone:
 
 ```text
-Tracekit 1.8.0 field report (tracekit report --share): 7 days
+Tracekit 1.8.1 field report (tracekit report --share): 7 days
 Integrity: the store verified, 31 of 31 runs verify
 Runs that verify, by agent: claude-code 27, codex 2, other 2
 Tool calls: 18,204   allow 15,733, flag 2,318, ask 61, deny 92
@@ -115,7 +115,7 @@ tracekit feedback --file report.md --data-dir /path/to/signer/data
 ```
 
 A way an agent could get a call past the policy is a security problem: report it privately, as
-[SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.0/SECURITY.md) says, not in a field report.
+[SECURITY.md](https://github.com/Cygnux-Labs/Tracekit/blob/v1.8.1/SECURITY.md) says, not in a field report.
 
 ## Reports so far
 
